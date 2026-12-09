@@ -1,0 +1,64 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Reporting personal health or life insurance premiums on Schedule C Line 15",
+    "Deducting commercial auto insurance on Line 15 while also claiming the standard mileage rate on Line 9"
+  ],
+  "documentation_required": [
+    "Policy declarations page naming the business or sole proprietor and coverage period",
+    "Premium billing invoices and proof of settlement",
+    "Prepaid multi-year policy allocation schedule if coverage extends beyond 12 months"
+  ],
+  "eligibility_summary": "Ordinary and necessary business insurance premiums — including professional liability (E&O), general commercial liability, cyber liability, business property coverage, and business interruption policies — are deductible on Schedule C Line 15 for the coverage period in the tax year. Personal health insurance is NOT reported here (see Schedule 1 Line 17).",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 15; IRS Pub. 334",
+  "keywords": [
+    "hiscox",
+    "next insurance",
+    "biberk",
+    "thimble",
+    "chubb",
+    "hartford",
+    "cna insurance",
+    "errors and omissions",
+    "liability insurance",
+    "cyber insurance"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r009",
+  "schedule_c_line": "Line 15",
+  "source_bytes": 118036,
+  "source_sha256": "04f3a47149231ecf625c1d67028bdb3778bafb0a1748f98d00e8d9e85b21f448",
+  "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/deducting-business-expenses",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 960,
+      "description": "Annual Errors & Omissions and Cyber Liability policy for freelance software consulting",
+      "eligible": true,
+      "expense_amount": 960,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Personal term life insurance policy naming spouse as beneficiary",
+      "eligible": false,
+      "expense_amount": 720,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Business Insurance Premiums",
+  "treatment_flag": "full_deduction"
+}

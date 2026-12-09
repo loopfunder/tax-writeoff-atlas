@@ -1,0 +1,21 @@
+{
+  "name": "tax-writeoff-atlas",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Open Freelancer & Schedule C Write-Off Guide — IRS-cited deduction and credit rules with SHA-256 provenance, deterministic eligibility test vectors, and a 100% local browser CSV expense categorizer and CPA checklist builder.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "node tools/desk-check/local.mjs",
+    "build": "node tools/build-atlas.mjs",
+    "test": "node --test test/*.mjs",
+    "shots": "node tools/render-shots.mjs",
+    "rubric": "node tools/gauntlet-rubric.mjs",
+    "registry": "node tools/registry/build-data-index.mjs --local",
+    "catalog": "node tools/remix/build-data-catalog.mjs --site dist/atlas --out dist/atlas/catalog.json",
+    "release": "node tools/remix/build-release.mjs"
+  }
+}

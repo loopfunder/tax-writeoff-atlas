@@ -1,0 +1,82 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting consumer entertainment streaming plans as creative research without clear business nexus",
+    "Double-counting an annual subscription across both credit card summary and itemized invoices"
+  ],
+  "documentation_required": [
+    "SaaS vendor invoices or receipts showing plan name, billing period, and account email",
+    "Business-use allocation log if a subscription (such as cloud storage) also holds personal files",
+    "Separate ledger tracking software subscriptions vs. custom-built capitalized software"
+  ],
+  "eligibility_summary": "Monthly or annual software-as-a-service subscriptions, cloud hosting, version control, design suites, accounting software, video editing suites, and domain renewals used in your business are currently deductible in the year incurred (business-use percentage applies if shared with personal use).",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 18 or Part V (Other Expenses); IRS Pub. 334",
+  "keywords": [
+    "github",
+    "vercel",
+    "figma",
+    "adobe",
+    "notion",
+    "linear",
+    "aws",
+    "amazon web services",
+    "cloudflare",
+    "dropbox",
+    "google workspace",
+    "microsoft 365",
+    "zoom",
+    "slack",
+    "quickbooks",
+    "xero",
+    "canva",
+    "loom",
+    "descript",
+    "webflow",
+    "squarespace",
+    "namecheap",
+    "godaddy",
+    "supabase",
+    "digitalocean",
+    "netlify",
+    "shopify"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r013",
+  "schedule_c_line": "Line 18 / Part V",
+  "source_bytes": 674219,
+  "source_sha256": "7782d934f091e4723b32459a37ee82df4531683470066c5829e30cd1bd7e938e",
+  "source_url": "https://www.irs.gov/publications/p334",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 2140,
+      "description": "Annual code hosting, cloud infrastructure, and design tool subscriptions (100 percent business)",
+      "eligible": true,
+      "expense_amount": 2140,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 180,
+      "description": "Cloud storage suite ($240/yr) used 75 percent for client archives and 25 percent personal",
+      "eligible": true,
+      "expense_amount": 240,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 75
+      }
+    }
+  ],
+  "title": "Software, SaaS and Cloud Subscriptions",
+  "treatment_flag": "mixed_use_allocation"
+}

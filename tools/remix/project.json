@@ -1,0 +1,39 @@
+{
+  "schema": "loopfunder-remix-project-v1",
+  "kind": "data-atlas",
+  "slug": "tax-writeoff-atlas",
+  "title": "Open Freelancer & Schedule C Write-Off Guide",
+  "site_base": "https://loopfunder.github.io/tax-writeoff-atlas/",
+  "repo_url": "https://github.com/loopfunder/tax-writeoff-atlas",
+  "catalog": "data",
+  "id_pattern": "^(?:r\\d{3})$",
+  "id_first": "r001",
+  "id_last": "r060",
+  "words": {
+    "item_one": "rule slot",
+    "built_one": "deduction rule",
+    "built_many": "deduction rules",
+    "whole_name": "write-off guide"
+  },
+  "licence": {
+    "assets": "CC0-1.0",
+    "allowed": [
+      "CC0-1.0"
+    ],
+    "code": "Apache-2.0",
+    "credit": "optional",
+    "summary": "Every piece is CC0-1.0 public domain: use, change and sell it with no conditions. Credit is optional; a suggested line is given.",
+    "credit_line": "deduction rules from Open Freelancer & Schedule C Write-Off Guide (Loopfunder) by their credited makers, CC0-1.0.",
+    "credits_intro": [
+      "Every piece below is dedicated to the public domain under CC0-1.0.",
+      "You may use, change and sell it with no conditions. Credit is optional; a suggested line:"
+    ],
+    "files": [
+      "LICENSE",
+      "LICENSE-ASSETS"
+    ]
+  },
+  "probe_file": "data.json",
+  "agree": 2,
+  "harm_notice": "MACHINE-CHECKED · PENDING CPA REVIEW — Informational deduction reference & receipt organizer citing official IRS publications — not tax advice."
+}

@@ -1,0 +1,66 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting tuition for a degree or licensing program that qualifies you for a brand-new profession (e.g., law or medical degree)",
+    "Claiming general hobby classes with no link to current business revenue"
+  ],
+  "documentation_required": [
+    "Course enrollment receipts, workshop tickets, or technical book invoices",
+    "Course syllabus or description showing direct connection to existing business skills",
+    "Certificates of completion or continuing education credit logs"
+  ],
+  "eligibility_summary": "Work-related courses, workshops, certifications, technical books, and trade journals are deductible when the education maintains or improves skills required in your existing trade or business. Education required to meet minimum entry requirements of a new profession or that qualifies you for a new trade or business is NOT deductible.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Part V; IRS Topic 513",
+  "keywords": [
+    "oreilly",
+    "o'reilly",
+    "udemy",
+    "coursera",
+    "frontend masters",
+    "egghead",
+    "pluralsight",
+    "masterclass",
+    "workshop",
+    "certification",
+    "conference pass",
+    "technical book",
+    "trade journal"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r023",
+  "schedule_c_line": "Part V",
+  "source_bytes": 103407,
+  "source_sha256": "438fccef304673ffa5b7ed81c1b73cc17c265168e96c2dc4fc9b5ec504fb72a1",
+  "source_url": "https://www.irs.gov/taxtopics/tc513",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 890,
+      "description": "Advanced distributed systems workshop for an established freelance software engineer",
+      "eligible": true,
+      "expense_amount": 890,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Bar exam prep course qualifying a freelance graphic designer for a new legal profession",
+      "eligible": false,
+      "expense_amount": 3200,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Continuing Education, Courses and Trade Publications",
+  "treatment_flag": "full_deduction"
+}

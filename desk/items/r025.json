@@ -1,0 +1,35 @@
+{
+  "item_id": "r025",
+  "title": "Home Office Deduction — Simplified Method",
+  "points": 4,
+  "agree": 2,
+  "slot_path": "data/r025/data.json",
+  "detail": {
+    "summary": "Canonical CC0-1.0 IRS/state deduction rule record for Home Office Deduction — Simplified Method (Line 30, blind agreement = 2).",
+    "effort": "standard",
+    "tier": "core",
+    "measures": [
+      "canonical sorted-key data.json",
+      "verified official .gov source_url + source_sha256 + source_bytes",
+      "executable test_vectors (>=2)",
+      "blind agreement = 2, CC0-1.0, attested_original: true"
+    ]
+  },
+  "spec": {
+    "tier": "core",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "suggested_source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction",
+    "category": "Home Office",
+    "schedule_c_line": "Line 30",
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}

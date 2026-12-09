@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "licence": "CC0-1.0",
+  "allowedLicences": [
+    "CC0-1.0"
+  ],
+  "requireAttestedOriginal": true,
+  "catalog": "data",
+  "index": "data/index.json",
+  "checker": "data-file.mjs",
+  "stage": "data-check",
+  "slotKind": "file",
+  "probeFile": "data.json",
+  "agree": 2,
+  "registry": "build-data-index.mjs",
+  "seedIds": [],
+  "specs": true,
+  "use": {
+    "licence": "CC0-1.0",
+    "formats": [
+      "application/json",
+      "text/csv",
+      "application/x-ndjson"
+    ],
+    "index": "data/index.json",
+    "probeFile": "data.json",
+    "load": "Fetch data/index.json, pick an entry, and load data/<item_id>/data.json (canonical byte-deterministic JSON).",
+    "catalogUrl": "https://loopfunder.com/catalog/tax-writeoff-atlas.json",
+    "useUrl": "https://loopfunder.com/projects/tax-writeoff-atlas/use.txt"
+  },
+  "pages": [
+    "index.html",
+    "src",
+    "vendor",
+    "data",
+    "thumbs",
+    "shots",
+    "release",
+    "LICENSE",
+    "use.txt"
+  ]
+}

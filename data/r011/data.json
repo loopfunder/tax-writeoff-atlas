@@ -1,0 +1,66 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting 100 percent of personal Form 1040 tax preparation fees without allocating the Schedule C share",
+    "Expensing legal fees incurred to acquire long-term real estate or capital assets that must be capitalized"
+  ],
+  "documentation_required": [
+    "Itemized CPA or attorney invoices separating business Schedule C work from personal tax or legal work",
+    "Engagement letters describing business services rendered",
+    "Proof of settlement and Form 1099-NEC where applicable for unincorporated attorneys or accountants"
+  ],
+  "eligibility_summary": "Fees paid to attorneys, CPAs, enrolled agents, bookkeepers, and tax preparation services directly attributable to your Schedule C business (such as client contract drafting, LLC compliance, trademark review, bookkeeping, and the Schedule C portion of tax return preparation) are deductible on Line 17.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 17; IRS Instructions for Schedule C",
+  "keywords": [
+    "cpa",
+    "bookkeeping",
+    "turbotax self",
+    "freetaxusa",
+    "quickbooks live",
+    "bench accounting",
+    "legalzoom",
+    "registered agent",
+    "attorney",
+    "law office",
+    "tax prep",
+    "trademark"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r011",
+  "schedule_c_line": "Line 17",
+  "source_bytes": 344455,
+  "source_sha256": "1f0bcf9bf2a2f12df637d5a71353e1689283527bc98a02cd49976c18aa254b9d",
+  "source_url": "https://www.irs.gov/instructions/i1040sc",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 1250,
+      "description": "CPA invoice itemized for Schedule C preparation and quarterly business bookkeeping",
+      "eligible": true,
+      "expense_amount": 1250,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Personal estate planning and residential home closing legal fees",
+      "eligible": false,
+      "expense_amount": 1800,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Legal, Accounting and Professional Fees",
+  "treatment_flag": "full_deduction"
+}

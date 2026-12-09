@@ -1,0 +1,59 @@
+{
+  "attested_original": true,
+  "category": "State Rules & Credits",
+  "common_audit_flags": [
+    "Texas single-member LLCs forgetting to file the annual Public Information Report even when owing $0 franchise tax",
+    "Failing to collect Texas sales tax when selling taxable digital goods or data processing services"
+  ],
+  "documentation_required": [
+    "Entity structure record confirming unincorporated sole proprietorship vs. Texas LLC",
+    "Annual gross revenue ledger confirming LLC revenue is at or below $2,650,000 for 2026-2027",
+    "Annual Texas Public Information Report (Form 05-102) confirmation for Texas LLCs"
+  ],
+  "eligibility_summary": "Texas levies no personal state income tax, and unincorporated sole proprietorships are excluded from Texas Franchise Tax. Freelancers operating as Texas LLCs are taxable entities but owe zero franchise tax when annualized total revenue is at or below the 2026-2027 No Tax Due limit of $2,650,000 (Public Information Report filing still required for LLCs).",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Texas Comptroller Franchise Tax Rules (2026-2027 No Tax Due Limit: $2,650,000)",
+  "keywords": [
+    "texas comptroller",
+    "texas franchise tax",
+    "tx pir",
+    "form 05-102",
+    "texas llc"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r035",
+  "schedule_c_line": "State (TX)",
+  "source_bytes": 94920,
+  "source_sha256": "1719978d631e96781dff40d604e6a5936c86360a8e0d65f7ef32dc56a35014ce",
+  "source_url": "https://comptroller.texas.gov/taxes/franchise/",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 1900,
+      "description": "Federal Schedule C ordinary operating deduction ($1,900) for a Texas sole proprietor (0 state income tax)",
+      "eligible": true,
+      "expense_amount": 1900,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "State personal income tax deduction claim in Texas (no TX personal income tax exists)",
+      "eligible": false,
+      "expense_amount": 2000,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Texas Sole Proprietor & Franchise Tax No-Tax-Due Rule (TX Comptroller)",
+  "treatment_flag": "state_rule"
+}

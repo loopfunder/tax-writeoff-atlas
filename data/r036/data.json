@@ -1,0 +1,60 @@
+{
+  "attested_original": true,
+  "category": "State Rules & Credits",
+  "common_audit_flags": [
+    "Subtracting Schedule C expenses before reporting gross receipts on the Washington B&O return",
+    "Assuming Washington has no business filing requirement because there is no state personal income tax"
+  ],
+  "documentation_required": [
+    "WA DOR Unified Business Identifier (UBI) registration and MyDOR excise tax return filings",
+    "Gross receipts ledger classified by WA B&O activity category (e.g., Service and Other Activities)",
+    "B&O tax settlement receipts supporting federal Schedule C Line 23 deduction"
+  ],
+  "eligibility_summary": "Washington imposes no personal state income tax, but self-employed freelancers and sole proprietors are subject to the Business and Occupation (B&O) gross-receipts tax (typically under the Service and Other Activities classification) with NO deduction for business expenses. Eligible small businesses automatically qualify for the WA Small Business B&O Tax Credit via MyDOR, and any B&O tax actually paid is deductible as a business tax on federal Schedule C Line 23.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "WA DOR Business & Occupation Tax; Small Business B&O Tax Credit (RCW 82.04.4451)",
+  "keywords": [
+    "wa dor",
+    "washington b&o",
+    "mydor",
+    "b&o tax",
+    "ubi renewal",
+    "excise tax wa"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r036",
+  "schedule_c_line": "State (WA B&O / Line 23)",
+  "source_bytes": 66165,
+  "source_sha256": "62b1044bac2eae8c14942092a200e2d034392bf91d37f0073912b2241a776090",
+  "source_url": "https://dor.wa.gov/taxes-rates/business-occupation-tax",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 620,
+      "description": "Washington B&O excise tax actually paid ($620) deducted on federal Schedule C Line 23",
+      "eligible": true,
+      "expense_amount": 620,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Attempting to subtract office rent from gross receipts on a WA B&O excise return (gross receipts tax)",
+      "eligible": false,
+      "expense_amount": 4000,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Washington State B&O Tax and Small Business Credit (WA DOR)",
+  "treatment_flag": "state_rule"
+}

@@ -1,0 +1,48 @@
+{
+  "item_id": "r060",
+  "title": "Minnesota Sole Proprietor Schedule C Rules (MN DOR)",
+  "points": 6,
+  "agree": 2,
+  "slot_path": "data/r060/data.json",
+  "detail": {
+    "summary": "Extract canonical CC0-1.0 rule for Minnesota Form M1 reporting of Schedule C net income and state conformity adjustments citing revenue.state.mn.us.",
+    "effort": "standard",
+    "tier": "contributor",
+    "measures": [
+      "canonical sorted-key data.json (LF trailing newline, <65536 bytes)",
+      "live-fetched official irs.gov or state .gov source_url with exact source_sha256, source_bytes, fetch_date",
+      "at least 2 deterministic test_vectors verified by evaluateTestVector()",
+      "blind agreement = 2, CC0-1.0, attested_original: true"
+    ]
+  },
+  "spec": {
+    "tier": "contributor",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "suggested_source_url": "https://www.revenue.state.mn.us/",
+    "category": "State Rules & Credits",
+    "schedule_c_line": "State (MN Form M1)",
+    "policyengine_url": "https://policyengine.org",
+    "valid_formulas": [
+      "full",
+      "percent_50",
+      "business_use_percent",
+      "mileage_rate",
+      "home_office_simplified",
+      "cap_limit",
+      "se_tax_half",
+      "qbi_20_percent",
+      "phaseout_startup",
+      "ineligible"
+    ],
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "attested_original": true,
+  "category": "Vehicle & Travel",
+  "common_audit_flags": [
+    "Deducting travel expenses for a spouse or family member who has no bona fide business role",
+    "Claiming a primarily personal vacation as a business trip based on one brief email or coffee chat"
+  ],
+  "documentation_required": [
+    "Flight, rail, and hotel folios showing traveler name, travel dates, and itemized lodging vs. personal charges",
+    "Business itinerary, conference badge, or client meeting calendar confirming primary business purpose",
+    "Allocation separating business lodging nights from personal vacation extension days"
+  ],
+  "eligibility_summary": "Ordinary and necessary travel expenses when your duties require you to be away from your tax home substantially longer than an ordinary work day and you need sleep or rest — including airfare, train fare, hotels, ground transit, baggage fees, and conference lodging — are deductible on Schedule C Line 24a. Lavish or extravagant costs and personal vacation days are excluded.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 24a; IRS Topic 511; Pub. 463",
+  "keywords": [
+    "delta air",
+    "united airlines",
+    "american airlines",
+    "southwest",
+    "marriott",
+    "hilton",
+    "hyatt",
+    "airbnb",
+    "amtrak",
+    "uber trip",
+    "lyft ride",
+    "hotel",
+    "conference"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r018",
+  "schedule_c_line": "Line 24a",
+  "source_bytes": 106857,
+  "source_sha256": "3920703c75f49e40a23bca084aaffa42ad98c5ccedec186375c9e9c7f97b740d",
+  "source_url": "https://www.irs.gov/taxtopics/tc511",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 1480,
+      "description": "Domestic flight and 3-night hotel stay for client onsite workshop",
+      "eligible": true,
+      "expense_amount": 1480,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 750,
+      "description": "Mixed 5-night trip with 3 business hotel nights ($750) and 2 personal vacation nights ($500) -> 60 percent business lodging",
+      "eligible": true,
+      "expense_amount": 1250,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 60
+      }
+    }
+  ],
+  "title": "Business Travel and Lodging Away From Tax Home",
+  "treatment_flag": "full_deduction"
+}

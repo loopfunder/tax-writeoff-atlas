@@ -1,0 +1,66 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Reporting everyday clothing suitable for streetwear as deductible work supplies",
+    "Mixing inventory for resale into Line 22 when COGS accounting is required"
+  ],
+  "documentation_required": [
+    "Itemized supplier receipts listing each consumable material or small tool",
+    "Separation from inventory held for resale (which belongs in Part III Cost of Goods Sold)",
+    "Project or client notes linking specialty supplies to business operations"
+  ],
+  "eligibility_summary": "Consumable materials and small work supplies consumed during the tax year — such as cables, adapters, memory cards, gaffer tape, batteries, packaging materials, cleaning wipes for rideshare vehicles, and prototyping parts — are deductible on Schedule C Line 22.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 22; IRS Instructions for Schedule C",
+  "keywords": [
+    "uline",
+    "home depot",
+    "lowes",
+    "sd card",
+    "usb cable",
+    "gaffer tape",
+    "packaging",
+    "shipping boxes",
+    "phone mount",
+    "dashcam",
+    "prototyping",
+    "supplies"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r016",
+  "schedule_c_line": "Line 22",
+  "source_bytes": 344455,
+  "source_sha256": "1f0bcf9bf2a2f12df637d5a71353e1689283527bc98a02cd49976c18aa254b9d",
+  "source_url": "https://www.irs.gov/instructions/i1040sc",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 412,
+      "description": "SD cards, batteries, and gaffer tape consumed on client video shoots",
+      "eligible": true,
+      "expense_amount": 412,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Everyday business-casual wardrobe worn at client meetings (suitable for personal wear)",
+      "eligible": false,
+      "expense_amount": 650,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Work Supplies, Materials and Small Tools",
+  "treatment_flag": "full_deduction"
+}

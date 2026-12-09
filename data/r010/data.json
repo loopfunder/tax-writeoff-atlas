@@ -1,0 +1,63 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting principal repayments along with interest expense",
+    "Claiming interest from a commingled personal credit card without tracing business charges"
+  ],
+  "documentation_required": [
+    "Monthly business credit card or loan statements isolating interest charges from principal",
+    "Interest tracing records if a mixed-use loan funded both business and personal purchases",
+    "Form 1098 or lender year-end interest summary for commercial mortgages or vehicle loans"
+  ],
+  "eligibility_summary": "Interest paid on business loans, dedicated business credit cards, and the business-use portion of vehicle loans (2026 Schedule C Line 16b for vehicle loan interest and Line 16c for other business interest) is deductible when loan proceeds are traced to business expenses. Personal credit card interest on personal purchases is nondeductible.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 16a-16c; IRS Topic 505",
+  "keywords": [
+    "business loan interest",
+    "interest charge",
+    "finance charge",
+    "sba loan",
+    "amex business interest",
+    "chase ink interest",
+    "line of credit interest"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r010",
+  "schedule_c_line": "Line 16b / 16c",
+  "source_bytes": 107510,
+  "source_sha256": "c7e01b4ee4ed26da63839ddae8915fcc26241e5ffcb2b5a6fd7471cfb091e970",
+  "source_url": "https://www.irs.gov/taxtopics/tc505",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 480,
+      "description": "Annual interest on a dedicated business credit card used solely for business costs",
+      "eligible": true,
+      "expense_amount": 480,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 720,
+      "description": "Auto loan interest ($1,200) allocated at 60 percent business use on 2026 Line 16b",
+      "eligible": true,
+      "expense_amount": 1200,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 60
+      }
+    }
+  ],
+  "title": "Business Loan and Credit Card Interest",
+  "treatment_flag": "mixed_use_allocation"
+}

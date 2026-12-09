@@ -1,0 +1,67 @@
+{
+  "attested_original": true,
+  "category": "Equipment & Depreciation",
+  "common_audit_flags": [
+    "Claiming Section 179 on equipment used 50 percent or less for business",
+    "Using Section 179 to create or increase a net business loss beyond active business income"
+  ],
+  "documentation_required": [
+    "Purchase invoice showing equipment description, purchase date, and placed-in-service date",
+    "Business-use percentage documentation confirming over 50 percent qualified business use",
+    "Completed Form 4562 Part I attached to Form 1040"
+  ],
+  "eligibility_summary": "Section 179 allows you to elect to deduct the business-use cost of qualifying tangible equipment, computers, cameras, and off-the-shelf software in the year placed in service rather than depreciating over several years. Per 2026 Schedule C instructions, the maximum Section 179 deduction limit is $2,560,000, limited to taxable business income and requiring greater than 50 percent business use.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 13; Form 4562 Part I; IRS Pub. 946",
+  "keywords": [
+    "apple store",
+    "b&h photo",
+    "adorama",
+    "dell",
+    "lenovo",
+    "micro center",
+    "macbook",
+    "workstation",
+    "camera body",
+    "studio monitor",
+    "gpu",
+    "server hardware"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r006",
+  "schedule_c_line": "Line 13",
+  "source_bytes": 815177,
+  "source_sha256": "11d82f526a709ebf63c7ce9e3f6d28709d9ea683b95bccfaad921fbe0bdb2346",
+  "source_url": "https://www.irs.gov/publications/p946",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 3240,
+      "description": "Workstation laptop ($3,600) used 90 percent for freelance software engineering",
+      "eligible": true,
+      "expense_amount": 3600,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 90
+      }
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Equipment used only 40 percent for business (fails >50 percent Section 179 rule)",
+      "eligible": false,
+      "expense_amount": 2500,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Section 179 Equipment and Hardware Expensing",
+  "treatment_flag": "capital_or_depreciation"
+}

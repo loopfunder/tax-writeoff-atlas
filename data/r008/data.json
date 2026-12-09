@@ -1,0 +1,66 @@
+{
+  "attested_original": true,
+  "category": "Equipment & Depreciation",
+  "common_audit_flags": [
+    "Omitting the required annual election statement while expensing sub-$2,500 hardware directly",
+    "Splitting a single indivisible $4,000 invoice artificially to stay under $2,500"
+  ],
+  "documentation_required": [
+    "Itemized invoice showing each individual tangible item costs $2,500 or less (without AFS)",
+    "Consistent accounting books treating items under the limit as current expenses",
+    "Annual Section 1.263(a)-1(f) de minimis safe harbor election statement attached to Form 1040"
+  ],
+  "eligibility_summary": "Under the IRS Tangible Property Regulations de minimis safe harbor, sole proprietors without an applicable financial statement (AFS) may immediately expense tangible items costing $2,500 or less per invoice or per item ($5,000 with an AFS) instead of capitalizing and depreciating them, by attaching an annual election statement to a timely filed return.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Treas. Reg. 1.263(a)-1(f); IRS Tangible Property Final Regulations",
+  "keywords": [
+    "best buy",
+    "amazon business",
+    "newegg",
+    "logitech",
+    "keychron",
+    "shure",
+    "rode mic",
+    "elgato",
+    "monitor",
+    "webcam",
+    "ssd",
+    "hard drive",
+    "tripod"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r008",
+  "schedule_c_line": "Line 18",
+  "source_bytes": 163240,
+  "source_sha256": "0184e7d717a72d8079c3e02b84e0aa016d1b66b13eb7ae879a6e8ff849a47e01",
+  "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 1700,
+      "description": "Two studio monitors at $850 each on one invoice (each item <= $2,500)",
+      "eligible": true,
+      "expense_amount": 1700,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Single $3,400 workstation exceeds $2,500 non-AFS de minimis limit (must use Sec. 179 or depreciation)",
+      "eligible": false,
+      "expense_amount": 3400,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "De Minimis Safe Harbor for Equipment and Tools",
+  "treatment_flag": "full_deduction"
+}

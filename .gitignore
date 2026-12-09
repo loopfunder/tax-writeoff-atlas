@@ -1,0 +1,5 @@
+.gauntlet-out/
+node_modules/
+/_site/
+/dist/
+/catalog.json

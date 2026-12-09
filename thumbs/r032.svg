@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <rect width="480" height="360" fill="#faf9f6"/>
+  <rect width="480" height="92" fill="#0f2b38"/>
+  <rect x="330" y="24" width="130" height="36" rx="8" fill="#dcfce7"/>
+  <text x="395" y="47" text-anchor="middle" fill="#166534" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="800">20% QBI (199A)</text>
+  <text x="22" y="28" fill="#8ed6ce" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">R032 · ABOVE-THE-LINE &amp; QBI</text>
+  <text x="22" y="57" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18.5" font-weight="800">Qualified Business Income (…</text>
+  <text x="22" y="78" fill="#c9d9e0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="500">SHA-256 ceca02c514e81e06… · 159065 B</text>
+  <rect x="20" y="106" width="440" height="196" rx="10" fill="#ffffff" stroke="#dfddd6" stroke-width="1.5"/>
+  <text x="36" y="124" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">IRS-CITED RULE SUMMARY</text>
+  <text x="444" y="124" text-anchor="end" fill="#0f6b64" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">CC0-1.0</text>
+  <text x="36" y="148" fill="#4b5563" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">Schedule C / Form</text>
+  <text x="444" y="148" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">Form 1040, Line 13</text>
+  <line x1="36" y1="159" x2="444" y2="159" stroke="#eeece6" stroke-width="1"/>
+  <text x="36" y="179" fill="#4b5563" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">Official Source</text>
+  <text x="444" y="179" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">irs.gov</text>
+  <line x1="36" y1="190" x2="444" y2="190" stroke="#eeece6" stroke-width="1"/>
+  <text x="36" y="210" fill="#4b5563" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">Tax Year / Verified</text>
+  <text x="444" y="210" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">2026 · 2026-12-09</text>
+  <line x1="36" y1="221" x2="444" y2="221" stroke="#eeece6" stroke-width="1"/>
+  <text x="36" y="241" fill="#4b5563" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">Test Vectors</text>
+  <text x="444" y="241" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">2 deterministic checks</text>
+  <line x1="36" y1="252" x2="444" y2="252" stroke="#eeece6" stroke-width="1"/>
+  <text x="36" y="272" fill="#4b5563" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">CSV Keywords</text>
+  <text x="444" y="272" text-anchor="end" fill="#0f2b38" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="700">qbi, section 199a, form 8995</text>
+  <rect x="20" y="314" width="440" height="32" rx="7" fill="#fdf6e3" stroke="#d9c382" stroke-width="1"/>
+  <text x="240" y="334" text-anchor="middle" fill="#6b4e0b" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="700">MACHINE-CHECKED · PENDING CPA REVIEW</text>
+</svg>

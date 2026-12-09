@@ -1,0 +1,68 @@
+{
+  "attested_original": true,
+  "category": "Retirement & Benefits",
+  "common_audit_flags": [
+    "Claiming self-employed health insurance for months when eligible for a spouse employer plan",
+    "Reporting premiums on Schedule C Line 15 instead of Schedule 1 Line 17 (which improperly reduces SE tax)"
+  ],
+  "documentation_required": [
+    "Annual health, dental, or ACA Marketplace Form 1095-A premium statements",
+    "Completed Form 7206 verifying net Schedule C earnings minus half SE tax and retirement contributions",
+    "Records confirming no eligibility for an employer-subsidized health plan during claimed months"
+  ],
+  "eligibility_summary": "Self-employed filers with a net Schedule C profit may deduct medical, dental, vision, and qualified long-term care insurance premiums for themselves, their spouse, and dependents on Schedule 1 Line 17 (computed on Form 7206). You cannot claim this deduction for any month in which you were eligible to participate in a subsidized employer health plan through another job or a spouse.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 7206; Schedule 1, Line 17; IRS About Form 7206",
+  "keywords": [
+    "healthcare.gov",
+    "covered california",
+    "blue cross",
+    "bcbs",
+    "kaiser",
+    "aetna",
+    "cigna",
+    "unitedhealthcare",
+    "oscar health",
+    "delta dental",
+    "health insurance",
+    "dental insurance"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r028",
+  "schedule_c_line": "Schedule 1, Line 17",
+  "source_bytes": 103824,
+  "source_sha256": "7addf515504f1e623f355f291e4848d33e3525f8a91ae26cad6e417c7667a1a3",
+  "source_url": "https://www.irs.gov/forms-pubs/about-form-7206",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 7800,
+      "description": "Annual self-employed health and dental premiums ($7,800) with $65,000 net earned income and no employer plan",
+      "eligible": true,
+      "expense_amount": 7800,
+      "formula": "cap_limit",
+      "params": {
+        "cap": 65000
+      }
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Premiums paid during months eligible for a spouse subsidized employer group health plan",
+      "eligible": false,
+      "expense_amount": 3900,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Self-Employed Health Insurance Deduction",
+  "treatment_flag": "above_the_line"
+}

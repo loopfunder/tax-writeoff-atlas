@@ -1,0 +1,13 @@
+{
+  "valid": {
+    "item_id": "r001",
+    "slot_path": "data/r001/data.json",
+    "fixture_path": "fixtures/valid/data.json"
+  },
+  "invalid": {
+    "item_id": "r001",
+    "slot_path": "data/r001/data.json",
+    "fixture_path": "fixtures/invalid/data.json",
+    "reason": "fails checker validation"
+  }
+}

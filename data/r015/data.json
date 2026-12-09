@@ -1,0 +1,61 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting home renovations or major capital improvements as routine Line 21 repairs",
+    "Reporting personal auto maintenance on Line 21 while also claiming standard mileage on Line 9"
+  ],
+  "documentation_required": [
+    "Repair shop invoices detailing parts replaced and labor performed on business equipment",
+    "Asset identification confirming the repaired item is used in your trade or business",
+    "Business-use allocation percentage if the repaired device is mixed-use"
+  ],
+  "eligibility_summary": "Incidental repairs and routine maintenance that keep business computers, cameras, instruments, or commercial workspace in ordinary operating condition without materially adding value or prolonging useful life are deductible on Schedule C Line 21. Major betterments or restorations must be capitalized.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 21; IRS Tangible Property Regulations",
+  "keywords": [
+    "applecare repair",
+    "screen replacement",
+    "battery replacement",
+    "camera cleaning",
+    "sensor cleaning",
+    "computer repair",
+    "ubreakifix",
+    "equipment maintenance"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r015",
+  "schedule_c_line": "Line 21",
+  "source_bytes": 163240,
+  "source_sha256": "0184e7d717a72d8079c3e02b84e0aa016d1b66b13eb7ae879a6e8ff849a47e01",
+  "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 495,
+      "description": "Laptop screen and keyboard repair for 100 percent business development machine",
+      "eligible": true,
+      "expense_amount": 495,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Residential kitchen remodel unrelated to business property",
+      "eligible": false,
+      "expense_amount": 8500,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Business Equipment Repairs and Maintenance",
+  "treatment_flag": "full_deduction"
+}

@@ -1,0 +1,63 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting federal income tax, self-employment tax, or personal state income tax on Schedule C Line 23",
+    "Deducting IRS late-filing penalties or municipal parking fines as business taxes"
+  ],
+  "documentation_required": [
+    "Secretary of State or municipal business license renewal receipts",
+    "Local gross-receipts or business tangible personal property tax bills and settlement confirmation",
+    "Annual professional licensing board renewal confirmations"
+  ],
+  "eligibility_summary": "State and local business licenses, annual LLC renewal filings, DBA registrations, municipal gross-receipts taxes, and business personal property taxes directly imposed on your business are deductible on Schedule C Line 23. Federal income tax and personal state income tax are NOT deductible on Schedule C.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 23; IRS Topic 503",
+  "keywords": [
+    "secretary of state",
+    "business license",
+    "llc annual report",
+    "dba filing",
+    "franchise tax",
+    "gross receipts tax",
+    "city business tax",
+    "permit renewal",
+    "apple developer"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r017",
+  "schedule_c_line": "Line 23",
+  "source_bytes": 104258,
+  "source_sha256": "55f7191264b3cb63d1fc836fa6fa10b656b2eb9c7b1bffb6e3d834c4173d67ec",
+  "source_url": "https://www.irs.gov/taxtopics/tc503",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 540,
+      "description": "Annual state LLC filing fee, municipal business license, and local gross-receipts tax",
+      "eligible": true,
+      "expense_amount": 540,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Personal federal income tax quarterly installment",
+      "eligible": false,
+      "expense_amount": 3500,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Business Licenses, Regulatory Fees and Local Taxes",
+  "treatment_flag": "full_deduction"
+}

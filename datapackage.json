@@ -1,0 +1,348 @@
+{
+  "profile": "tabular-data-package",
+  "name": "tax-writeoff-atlas",
+  "title": "Open Freelancer & Schedule C Write-Off Guide",
+  "description": "MACHINE-CHECKED · PENDING CPA REVIEW. Informational deduction reference & receipt organizer citing official IRS publications — not tax advice. Canonical CC0-1.0 IRS-cited Schedule C deduction and credit rules with SHA-256 provenance and deterministic eligibility test vectors.",
+  "version": "0.1.0",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero v1.0 Universal",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "resources": [
+    {
+      "name": "rules-ndjson",
+      "path": "data/all.ndjson",
+      "format": "ndjson",
+      "mediatype": "application/x-ndjson",
+      "bytes": 75420,
+      "hash": "sha256:7c4d7e6627efeb9b9cf938a7a27a06ad7c025e2f89e31d19059672f4ca522a08"
+    },
+    {
+      "name": "r001",
+      "title": "Advertising and Marketing Expenses",
+      "path": "data/r001/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2302,
+      "hash": "sha256:ed8f280ea843c80853eeb7c9ef9685353d4babab635c24c71a455020c5c02627"
+    },
+    {
+      "name": "r002",
+      "title": "Standard Business Mileage Rate",
+      "path": "data/r002/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2769,
+      "hash": "sha256:645044a9db24edc52d8dbe2bcd6d1ea328b64d31654565610165560384ba3910"
+    },
+    {
+      "name": "r003",
+      "title": "Actual Car and Truck Expenses",
+      "path": "data/r003/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2339,
+      "hash": "sha256:b2e9dabeb0805ffa0ee0f9f883c4c148769d6d58f78f5f1a90c01fd7709f3249"
+    },
+    {
+      "name": "r004",
+      "title": "Commissions and Platform Referral Fees",
+      "path": "data/r004/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2214,
+      "hash": "sha256:d851b5ff62cd4abb30729cb81ae6af95078552745064544752a5193fb2ccf5c0"
+    },
+    {
+      "name": "r005",
+      "title": "Contract Labor and 1099-NEC Subcontractors",
+      "path": "data/r005/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2281,
+      "hash": "sha256:52154abe436a3dd17339b6bf06910b348fdffe5101b5f87460312acc9c1caa3a"
+    },
+    {
+      "name": "r006",
+      "title": "Section 179 Equipment and Hardware Expensing",
+      "path": "data/r006/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2429,
+      "hash": "sha256:f5dfca9c8f2133275110655c4645bcfdde84ba1c1b773de867eaaf37637cb78d"
+    },
+    {
+      "name": "r007",
+      "title": "Special (Bonus) Depreciation Allowance",
+      "path": "data/r007/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2515,
+      "hash": "sha256:01f9f8f8af9068468730e5ba89d2dd3eb9cadeba2f02e714b034b25259532882"
+    },
+    {
+      "name": "r008",
+      "title": "De Minimis Safe Harbor for Equipment and Tools",
+      "path": "data/r008/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2445,
+      "hash": "sha256:94c9f7d35f3782edd9f59fcb1745e71159b8cc0b9c3df909a3535476345c0e51"
+    },
+    {
+      "name": "r009",
+      "title": "Business Insurance Premiums",
+      "path": "data/r009/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2342,
+      "hash": "sha256:375425d1ad88b73233a63c8d056411ce8873fc7cb4b690875a062cb56e376129"
+    },
+    {
+      "name": "r010",
+      "title": "Business Loan and Credit Card Interest",
+      "path": "data/r010/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2370,
+      "hash": "sha256:9ab71c8b43cc4e624703fd99c3bd711eac3d7a85dc1fc216d84817f5bcf48b0b"
+    },
+    {
+      "name": "r011",
+      "title": "Legal, Accounting and Professional Fees",
+      "path": "data/r011/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2371,
+      "hash": "sha256:3dca0da3e8bd8643da254cb099256627b6551cbd99153c106a5cb5140939a56e"
+    },
+    {
+      "name": "r012",
+      "title": "Office Expenses and Postage",
+      "path": "data/r012/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2111,
+      "hash": "sha256:41b200a4bfe0abd61af6dbcbcbef455e687281d852769934b92396d5707f30be"
+    },
+    {
+      "name": "r013",
+      "title": "Software, SaaS and Cloud Subscriptions",
+      "path": "data/r013/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2646,
+      "hash": "sha256:f7890d23b46c676720a0292baade0479f2a8d016b93752b42e1f83877638cadc"
+    },
+    {
+      "name": "r014",
+      "title": "Coworking Space and Equipment Rentals",
+      "path": "data/r014/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2246,
+      "hash": "sha256:1ec9b105d580f1202680e0fa54d51b10541b3fb92a94b41804dcbf76e3f3e614"
+    },
+    {
+      "name": "r015",
+      "title": "Business Equipment Repairs and Maintenance",
+      "path": "data/r015/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2325,
+      "hash": "sha256:fb64b5b7082ecac324280f978a120a4a32c1e8b692587d4ca512834d07677df5"
+    },
+    {
+      "name": "r016",
+      "title": "Work Supplies, Materials and Small Tools",
+      "path": "data/r016/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2242,
+      "hash": "sha256:635f9f2f084c5ef0a00075b1660c8ea05567df69652c57ab5de2e01bec09c356"
+    },
+    {
+      "name": "r017",
+      "title": "Business Licenses, Regulatory Fees and Local Taxes",
+      "path": "data/r017/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2271,
+      "hash": "sha256:0ad91dd75401abef1054f723afdb408933d7ae20dd4c2e3559ae1ddbabf0f3f4"
+    },
+    {
+      "name": "r018",
+      "title": "Business Travel and Lodging Away From Tax Home",
+      "path": "data/r018/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2524,
+      "hash": "sha256:a3c3a9ecb7fddde048977291bd9d068ecdec338d2fab948ceeda05fb95970ada"
+    },
+    {
+      "name": "r019",
+      "title": "50 Percent Deductible Business Meals",
+      "path": "data/r019/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2353,
+      "hash": "sha256:dc07f5693c331b61d2934a8424b5112b57cfa9920cfd076f609a999d3b218e49"
+    },
+    {
+      "name": "r020",
+      "title": "Business Utilities, Mobile Phone and Internet Allocation",
+      "path": "data/r020/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2487,
+      "hash": "sha256:edb59fd729074b64dea4c2629a769fd8c3eb366c5e3cc0e218deb6e2880b466f"
+    },
+    {
+      "name": "r021",
+      "title": "Business Startup and Organizational Costs (IRC Section 195)",
+      "path": "data/r021/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2671,
+      "hash": "sha256:f52fcdad4a4fd944da242d72ed9407f0241771d3c67374f8869a9b19ed8eba18"
+    },
+    {
+      "name": "r022",
+      "title": "Bank Service Charges and Merchant Processing Fees",
+      "path": "data/r022/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2328,
+      "hash": "sha256:b3b1675410f844c39e6cf33c8a3caf1f9d30455960b1c1c511b716ef255a8c73"
+    },
+    {
+      "name": "r023",
+      "title": "Continuing Education, Courses and Trade Publications",
+      "path": "data/r023/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2367,
+      "hash": "sha256:1b5e952981a120b1a4c1e4fe2c617b0ba0d826f888d65cecbbaa37210a3921a8"
+    },
+    {
+      "name": "r024",
+      "title": "Business Bad Debts (Accrual-Method Filers)",
+      "path": "data/r024/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2234,
+      "hash": "sha256:aa9e7826fa86803866624159c2c397f4a754f9b878b8261d0a0ae2ea8e971708"
+    },
+    {
+      "name": "r025",
+      "title": "Home Office Deduction — Simplified Method",
+      "path": "data/r025/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2838,
+      "hash": "sha256:6b4bb123ce99de814b8daa36d5c0fa54337d7389e03a164a56abad12448cd430"
+    },
+    {
+      "name": "r026",
+      "title": "Home Office Deduction — Regular Actual Expense Method (Form 8829)",
+      "path": "data/r026/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2454,
+      "hash": "sha256:206000d5c89b28419ae2ce0401667d1bea5731fa2b0f0d17a6987fa1d610730b"
+    },
+    {
+      "name": "r027",
+      "title": "Deductible Half of Self-Employment Tax",
+      "path": "data/r027/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2566,
+      "hash": "sha256:e13eb8871332ddb8712c24c8b02c3f7055febc4889a6d9b4de4e3672570d1976"
+    },
+    {
+      "name": "r028",
+      "title": "Self-Employed Health Insurance Deduction",
+      "path": "data/r028/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2547,
+      "hash": "sha256:822e5e3d95270011993ba757be51dbe588f194f5b43cf01e9f82876a033e1817"
+    },
+    {
+      "name": "r029",
+      "title": "SEP-IRA Self-Employed Retirement Contribution",
+      "path": "data/r029/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2496,
+      "hash": "sha256:8680a130d20a2d4a87b8681aa2730e342bf4c1213d1b3c26a241818d1343d4af"
+    },
+    {
+      "name": "r030",
+      "title": "One-Participant (Solo) 401(k) Contribution",
+      "path": "data/r030/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2507,
+      "hash": "sha256:c049ab71dd25b8f1eec93f1070bf07a121bbba88054fad5f5aa78d09abf3250c"
+    },
+    {
+      "name": "r031",
+      "title": "SIMPLE IRA Plan for Self-Employed",
+      "path": "data/r031/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2339,
+      "hash": "sha256:7138ebb61c25018c8ebd6f8b00ea52ebd7fd2ee3146a4fdef891cc4aa09599fa"
+    },
+    {
+      "name": "r032",
+      "title": "Qualified Business Income (QBI) Deduction — Section 199A",
+      "path": "data/r032/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2652,
+      "hash": "sha256:d501b10d5a252b34b9b9d03cd2297944483b8afba0630f0dff1f38960fdb2b90"
+    },
+    {
+      "name": "r033",
+      "title": "California Sole Proprietor Schedule C & Form 540 Rules (FTB)",
+      "path": "data/r033/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2494,
+      "hash": "sha256:31a17c29e3298f98e5e12c7c037369f70e342804ac2677aaa3d1ac39ad09e074"
+    },
+    {
+      "name": "r034",
+      "title": "New York MCTMT Self-Employed Rules (NY DTF)",
+      "path": "data/r034/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2381,
+      "hash": "sha256:ab5cb51b81385a693b4fee151d99a0ada453f0b5df77f78333903f4b1bdc7fc0"
+    },
+    {
+      "name": "r035",
+      "title": "Texas Sole Proprietor & Franchise Tax No-Tax-Due Rule (TX Comptroller)",
+      "path": "data/r035/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2398,
+      "hash": "sha256:6f82ed7ff358e73bf22362828877e91c9168c894905b9217439e0935db8e1111"
+    },
+    {
+      "name": "r036",
+      "title": "Washington State B&O Tax and Small Business Credit (WA DOR)",
+      "path": "data/r036/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 2509,
+      "hash": "sha256:488be43c36becaab5e1207dbdd6abd74d4661df23a6bfd8fd5e73e2bd6de1c21"
+    }
+  ]
+}

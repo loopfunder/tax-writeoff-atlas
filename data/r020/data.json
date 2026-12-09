@@ -1,0 +1,69 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Claiming 100 percent of a family wireless plan or personal home broadband without usage allocation",
+    "Double-deducting home internet on both Line 25 and Form 8829 home office indirect expenses"
+  ],
+  "documentation_required": [
+    "Monthly carrier and ISP billing statements",
+    "Reasonable, consistent business-use percentage log (call/data log or work-hours allocation)",
+    "Separation from utilities already deducted on Form 8829 for a home office"
+  ],
+  "eligibility_summary": "The documented business-use percentage of mobile phone service, high-speed internet, and dedicated commercial space utilities is deductible. Under Schedule C Line 25 instructions, you cannot deduct the base local telephone rate of the first landline into your residence, though business long-distance calls, a second dedicated business line, and the business share of cell/internet plans qualify.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 25 & Part V; IRS Instructions for Schedule C",
+  "keywords": [
+    "verizon",
+    "at&t",
+    "t-mobile",
+    "comcast",
+    "xfinity",
+    "spectrum",
+    "google fiber",
+    "starlink",
+    "mint mobile",
+    "visible",
+    "internet",
+    "wireless",
+    "cellular"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r020",
+  "schedule_c_line": "Line 25 / Part V",
+  "source_bytes": 344455,
+  "source_sha256": "1f0bcf9bf2a2f12df637d5a71353e1689283527bc98a02cd49976c18aa254b9d",
+  "source_url": "https://www.irs.gov/instructions/i1040sc",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 1512,
+      "description": "Annual mobile phone and broadband bills ($2,160) allocated at 70 percent documented business use",
+      "eligible": true,
+      "expense_amount": 2160,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 70
+      }
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Base monthly charge for the first residential landline telephone",
+      "eligible": false,
+      "expense_amount": 420,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Business Utilities, Mobile Phone and Internet Allocation",
+  "treatment_flag": "mixed_use_allocation"
+}

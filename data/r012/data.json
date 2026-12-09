@@ -1,0 +1,65 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Grouping multi-thousand-dollar capital furniture or hardware under routine office expenses without an election",
+    "Mixing household groceries or family school supplies into office store receipts"
+  ],
+  "documentation_required": [
+    "Itemized retail or shipping receipts showing office items or business mailing addresses",
+    "P.O. Box or virtual business mailbox invoices",
+    "Shipping labels or tracking summaries for client deliverables"
+  ],
+  "eligibility_summary": "Routine day-to-day office consumables, postage, courier shipments, printing, printer ink, stationery, P.O. Box rentals, and business document shipping costs are fully deductible on Schedule C Line 18.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 18; IRS Instructions for Schedule C",
+  "keywords": [
+    "usps",
+    "ups store",
+    "fedex",
+    "dhl",
+    "staples",
+    "office depot",
+    "stamps.com",
+    "pirate ship",
+    "postage",
+    "po box",
+    "earth class mail",
+    "printer ink"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r012",
+  "schedule_c_line": "Line 18",
+  "source_bytes": 344455,
+  "source_sha256": "1f0bcf9bf2a2f12df637d5a71353e1689283527bc98a02cd49976c18aa254b9d",
+  "source_url": "https://www.irs.gov/instructions/i1040sc",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 345.5,
+      "description": "Client contract postage, P.O. Box renewal, and printer toner for business admin",
+      "eligible": true,
+      "expense_amount": 345.5,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Personal holiday cards and family gift postage",
+      "eligible": false,
+      "expense_amount": 85,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Office Expenses and Postage",
+  "treatment_flag": "full_deduction"
+}

@@ -1,0 +1,67 @@
+{
+  "attested_original": true,
+  "category": "Vehicle & Travel",
+  "common_audit_flags": [
+    "Deducting 100 percent of meal receipts instead of applying the statutory 50 percent limit",
+    "Claiming everyday personal coffee or solo takeout lunches while working locally"
+  ],
+  "documentation_required": [
+    "Itemized restaurant receipt showing date, vendor, and dollar amount",
+    "Contemporaneous note recording attendee names, business relationship, and business topic discussed",
+    "Travel itinerary if claiming solo meals while away overnight from your tax home"
+  ],
+  "eligibility_summary": "Business meals with a current or prospective client, contractor, or while traveling overnight away from your tax home are generally 50 percent deductible on Schedule C Line 24b when you are present, the food and beverages are not lavish or extravagant, and there is a documented business purpose. Everyday solo lunches near your home office are nondeductible.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 24b; IRS Pub. 463",
+  "keywords": [
+    "restaurant",
+    "cafe",
+    "coffee",
+    "bistro",
+    "diner",
+    "starbucks",
+    "sweetgreen",
+    "chipotle",
+    "panera",
+    "ubereats",
+    "doordash meal",
+    "client dinner",
+    "client lunch",
+    "bakery"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r019",
+  "schedule_c_line": "Line 24b",
+  "source_bytes": 849562,
+  "source_sha256": "26d745f9d4a618f4af0e018e4b37d26be816297ec155e29badc53af3e6eab166",
+  "source_url": "https://www.irs.gov/publications/p463",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 90,
+      "description": "Client project kickoff dinner ($180) with documented attendees and agenda (50 percent limit)",
+      "eligible": true,
+      "expense_amount": 180,
+      "formula": "percent_50",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Solo lunch purchased near home office on a regular local workday",
+      "eligible": false,
+      "expense_amount": 24,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "50 Percent Deductible Business Meals",
+  "treatment_flag": "fifty_percent_meals"
+}

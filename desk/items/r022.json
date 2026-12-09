@@ -1,0 +1,35 @@
+{
+  "item_id": "r022",
+  "title": "Bank Service Charges and Merchant Processing Fees",
+  "points": 4,
+  "agree": 2,
+  "slot_path": "data/r022/data.json",
+  "detail": {
+    "summary": "Canonical CC0-1.0 IRS/state deduction rule record for Bank Service Charges and Merchant Processing Fees (Part V, blind agreement = 2).",
+    "effort": "standard",
+    "tier": "core",
+    "measures": [
+      "canonical sorted-key data.json",
+      "verified official .gov source_url + source_sha256 + source_bytes",
+      "executable test_vectors (>=2)",
+      "blind agreement = 2, CC0-1.0, attested_original: true"
+    ]
+  },
+  "spec": {
+    "tier": "core",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "suggested_source_url": "https://www.irs.gov/publications/p334",
+    "category": "Schedule C Operating",
+    "schedule_c_line": "Part V",
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "attested_original": true,
+  "category": "Retirement & Benefits",
+  "common_audit_flags": [
+    "Applying 25 percent directly to raw Schedule C net profit instead of using the 20 percent self-employed rate factor",
+    "Forgetting to make equal percentage contributions for eligible W-2 employees if the business has staff"
+  ],
+  "documentation_required": [
+    "Signed SEP plan adoption agreement (IRS Form 5305-SEP or custodian prototype plan)",
+    "Custodian Form 5498 or contribution confirmation designating the exact tax year",
+    "IRS Pub. 560 Deduction Worksheet for Self-Employed verifying earned income cap"
+  ],
+  "eligibility_summary": "A Simplified Employee Pension (SEP-IRA) lets self-employed individuals contribute up to 25 percent of net adjusted self-employment compensation (effectively 20 percent of net profit minus half SE tax), up to the 2026 IRS maximum of $72,000 (2025 limit: $70,000; 2026 compensation cap: $360,000). Plans may be established and funded up to the tax filing deadline including extensions.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Schedule 1, Line 16; Form 5305-SEP; IRS Pub. 560 & 2026 COLA",
+  "keywords": [
+    "sep ira",
+    "sep-ira",
+    "vanguard sep",
+    "fidelity sep",
+    "schwab sep",
+    "betterment sep"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r029",
+  "schedule_c_line": "Schedule 1, Line 16",
+  "source_bytes": 110011,
+  "source_sha256": "c78de6e48302c3928017e1cf946d9728505baae7ce2839450e5ab7b4b23fea93",
+  "source_url": "https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 18500,
+      "description": "Eligible 2026 SEP-IRA contribution of $18,500 within computed self-employed limit and $72,000 ceiling",
+      "eligible": true,
+      "expense_amount": 18500,
+      "formula": "cap_limit",
+      "params": {
+        "cap": 72000
+      }
+    },
+    {
+      "deductible_amount": 72000,
+      "description": "Attempted 2026 SEP contribution of $80,000 capped at the $72,000 statutory limit",
+      "eligible": true,
+      "expense_amount": 80000,
+      "formula": "cap_limit",
+      "params": {
+        "cap": 72000
+      }
+    }
+  ],
+  "title": "SEP-IRA Self-Employed Retirement Contribution",
+  "treatment_flag": "above_the_line"
+}

@@ -1,0 +1,59 @@
+{
+  "attested_original": true,
+  "category": "State Rules & Credits",
+  "common_audit_flags": [
+    "Carrying federal 100 percent bonus depreciation or Section 199A QBI onto California Form 540 without Schedule CA adjustments",
+    "Confusing sole proprietor reporting with single-member LLC Form 568 and the $800 annual LLC tax"
+  ],
+  "documentation_required": [
+    "Federal Schedule C attached to California Form 540 and Schedule CA (540) conformity adjustments",
+    "California depreciation schedule (FTB Form 3885A) reconciling federal bonus depreciation differences",
+    "Form 540-ES quarterly estimated filing receipts and Schedule R if apportioning multi-state income"
+  ],
+  "eligibility_summary": "California sole proprietors report Schedule C business profit or loss directly on California Form 540 and make quarterly estimated filings on Form 540-ES. California does NOT conform to the federal Section 199A QBI deduction or federal bonus depreciation, requiring Schedule CA (540) add-backs while avoiding the $800 annual LLC franchise tax that applies only to LLCs and corporations.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "California FTB Form 540, Schedule CA (540), Form 540-ES",
+  "keywords": [
+    "california ftb",
+    "ftb 540",
+    "ca estimated tax",
+    "franchise tax board",
+    "california sole prop"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r033",
+  "schedule_c_line": "State (CA Form 540)",
+  "source_bytes": 32340,
+  "source_sha256": "838b04c3e170a1f8fac4fead41161c75b110c1550536bf471f1202086d9ca43b",
+  "source_url": "https://www.ftb.ca.gov/file/business/types/sole-proprietorship.html",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 2500,
+      "description": "California sole proprietor ordinary operating expense ($2,500) allowed on both federal Schedule C and CA Form 540",
+      "eligible": true,
+      "expense_amount": 2500,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Federal Section 199A QBI deduction ($12,000) is NOT allowed on California Form 540",
+      "eligible": false,
+      "expense_amount": 12000,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "California Sole Proprietor Schedule C & Form 540 Rules (FTB)",
+  "treatment_flag": "state_rule"
+}

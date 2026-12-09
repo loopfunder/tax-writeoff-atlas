@@ -1,0 +1,70 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting startup costs in a year before the business actually begins active operations",
+    "Ignoring the $5,000 first-year cap and dollar-for-dollar phaseout above $50,000"
+  ],
+  "documentation_required": [
+    "Itemized pre-launch invoices with dates proving expenses occurred before active business commencement",
+    "Documentation of the exact date the business opened to customers",
+    "Form 4562 Part VI amortization schedule if total startup costs exceed $5,000"
+  ],
+  "eligibility_summary": "Pre-launch investigative and business creation costs incurred before the active trade or business begins are capital expenditures under IRC Section 195. Once the business launches, you may deduct up to $5,000 in the first year (reduced dollar-for-dollar if total startup costs exceed $50,000), and amortize any remaining startup costs ratably over 180 months on Form 4562 Part VI.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "IRC Section 195; Form 1040 Schedule C Part V; Form 4562 Part VI",
+  "keywords": [
+    "incorporation",
+    "llc formation",
+    "market research",
+    "brand identity",
+    "logo design",
+    "pre-launch",
+    "startup cost",
+    "stripe atlas",
+    "clerky"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r021",
+  "schedule_c_line": "Part V / Form 4562",
+  "source_bytes": 103689,
+  "source_sha256": "ce4452fb3245006b46d1d8f8666a1153db3c8d241f8ee74334ef8feb25b3eaf4",
+  "source_url": "https://www.irs.gov/newsroom/heres-how-businesses-can-deduct-startup-costs-from-their-federal-taxes",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 3800,
+      "description": "Total startup costs of $3,800 in launch year (below $5,000 immediate cap)",
+      "eligible": true,
+      "expense_amount": 3800,
+      "formula": "phaseout_startup",
+      "params": {
+        "base_cap": 5000,
+        "phaseout_start": 50000,
+        "total_startup": 3800
+      }
+    },
+    {
+      "deductible_amount": 3000,
+      "description": "Total startup costs of $52,000 ($5,000 cap reduced by $2,000 excess over $50,000 = $3,000 immediate)",
+      "eligible": true,
+      "expense_amount": 52000,
+      "formula": "phaseout_startup",
+      "params": {
+        "base_cap": 5000,
+        "phaseout_start": 50000,
+        "total_startup": 52000
+      }
+    }
+  ],
+  "title": "Business Startup and Organizational Costs (IRC Section 195)",
+  "treatment_flag": "capital_or_depreciation"
+}

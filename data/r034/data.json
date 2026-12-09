@@ -1,0 +1,60 @@
+{
+  "attested_original": true,
+  "category": "State Rules & Credits",
+  "common_audit_flags": [
+    "Ignoring MCTMT filing obligations while reporting high Schedule C net earnings from a NYC address",
+    "Misallocating Zone 1 (NYC five boroughs) vs. Zone 2 (suburban counties) net self-employment earnings"
+  ],
+  "documentation_required": [
+    "Schedule C and Schedule SE net earnings allocated to MCTD Zone 1 or Zone 2 counties",
+    "NY Form IT-201 and quarterly estimated filings for state income tax and MCTMT",
+    "Work-location logs documenting days worked inside vs. outside the MCTD"
+  ],
+  "eligibility_summary": "New York self-employed individuals engaging in business within the Metropolitan Commuter Transportation District — Zone 1 (Manhattan, Bronx, Brooklyn, Queens, Staten Island) and Zone 2 (Rockland, Nassau, Suffolk, Orange, Putnam, Dutchess, Westchester) — must evaluate NY MCTMT obligations on net self-employment earnings in addition to NY Form IT-201 state income tax and NYC Unincorporated Business Tax (UBT) where applicable.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "NY Form IT-201; NY Metropolitan Commuter Transportation Mobility Tax (MCTMT)",
+  "keywords": [
+    "ny dtf",
+    "mctmt",
+    "new york tax",
+    "nyc ubt",
+    "it-201",
+    "manhattan freelance"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r034",
+  "schedule_c_line": "State (NY IT-201 / MCTMT)",
+  "source_bytes": 25813,
+  "source_sha256": "f668ff89415e8f4a750993894fb31a8f1dedb5514ec4fdbd168d04a131ca3b55",
+  "source_url": "https://www.tax.ny.gov/bus/mctmt/default.htm",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 3100,
+      "description": "Ordinary business expense ($3,100) reducing net Schedule C earnings for federal and NY IT-201",
+      "eligible": true,
+      "expense_amount": 3100,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Nondeductible personal commuting subway pass within NYC",
+      "eligible": false,
+      "expense_amount": 1584,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "New York MCTMT Self-Employed Rules (NY DTF)",
+  "treatment_flag": "state_rule"
+}

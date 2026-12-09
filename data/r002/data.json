@@ -1,0 +1,79 @@
+{
+  "attested_original": true,
+  "category": "Vehicle & Travel",
+  "common_audit_flags": [
+    "Claiming 100 percent business use on a single personal household vehicle without a contemporaneous log",
+    "Including daily personal commuting miles as business travel"
+  ],
+  "documentation_required": [
+    "Contemporaneous mileage log with date, starting and ending odometer readings, destination, and business purpose",
+    "Total vehicle miles driven for the year split into business, commuting, and personal miles",
+    "Separate receipts for business parking fees and tolls (deductible in addition to standard mileage)"
+  ],
+  "eligibility_summary": "Self-employed filers may deduct business driving using the IRS optional standard mileage rate instead of tracking actual vehicle costs. For 2026, the IRS business mileage rate is 72.5 cents per mile from January 1 through June 30, 2026 (IR-2025-128) and 76 cents per mile from July 1 through December 31, 2026. Commuting between home and a regular workplace is nondeductible unless the home is a qualifying principal place of business.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 9 & Part IV; IRS Standard Mileage Rates",
+  "keywords": [
+    "mileage",
+    "mileiq",
+    "everlance",
+    "stride mileage",
+    "uber driver",
+    "lyft driver",
+    "doordash",
+    "instacart",
+    "parking",
+    "ezpass",
+    "fastrak",
+    "toll"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "consultant",
+    "rideshare",
+    "creator"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r002",
+  "schedule_c_line": "Line 9",
+  "source_bytes": 110814,
+  "source_sha256": "6a5f7cf5f81e9106af42bd10c0bd56fffe0ff20c4112caec413b70fdda9df223",
+  "source_url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 725,
+      "description": "H1 2026 business driving (1,000 miles at 72.5 cents per mile)",
+      "eligible": true,
+      "expense_amount": 0,
+      "formula": "mileage_rate",
+      "params": {
+        "miles": 1000,
+        "rate": 0.725
+      }
+    },
+    {
+      "deductible_amount": 760,
+      "description": "H2 2026 business driving (1,000 miles at 76 cents per mile)",
+      "eligible": true,
+      "expense_amount": 0,
+      "formula": "mileage_rate",
+      "params": {
+        "miles": 1000,
+        "rate": 0.76
+      }
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Ineligible personal grocery and commuting miles",
+      "eligible": false,
+      "expense_amount": 0,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Standard Business Mileage Rate",
+  "treatment_flag": "mixed_use_allocation"
+}

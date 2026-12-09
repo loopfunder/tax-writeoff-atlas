@@ -1,0 +1,48 @@
+{
+  "item_id": "r037",
+  "title": "Business Gifts Deduction Limit ($25 Per Recipient)",
+  "points": 6,
+  "agree": 2,
+  "slot_path": "data/r037/data.json",
+  "detail": {
+    "summary": "Extract canonical CC0-1.0 rule for IRS business gift deduction limit ($25 per recipient per tax year, incidental engraving/shipping exclusions, branded promo items) citing IRS Pub. 463.",
+    "effort": "standard",
+    "tier": "contributor",
+    "measures": [
+      "canonical sorted-key data.json (LF trailing newline, <65536 bytes)",
+      "live-fetched official irs.gov or state .gov source_url with exact source_sha256, source_bytes, fetch_date",
+      "at least 2 deterministic test_vectors verified by evaluateTestVector()",
+      "blind agreement = 2, CC0-1.0, attested_original: true"
+    ]
+  },
+  "spec": {
+    "tier": "contributor",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "suggested_source_url": "https://www.irs.gov/publications/p463",
+    "category": "Schedule C Operating",
+    "schedule_c_line": "Part V",
+    "policyengine_url": "https://policyengine.org",
+    "valid_formulas": [
+      "full",
+      "percent_50",
+      "business_use_percent",
+      "mileage_rate",
+      "home_office_simplified",
+      "cap_limit",
+      "se_tax_half",
+      "qbi_20_percent",
+      "phaseout_startup",
+      "ineligible"
+    ],
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}

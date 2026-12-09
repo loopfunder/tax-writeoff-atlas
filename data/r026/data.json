@@ -1,0 +1,64 @@
+{
+  "attested_original": true,
+  "category": "Home Office",
+  "common_audit_flags": [
+    "Inflating business square-footage percentage beyond actual room dimensions",
+    "Forgetting depreciation recapture on the home office portion when selling an owned residence"
+  ],
+  "documentation_required": [
+    "Exact measurements of both exclusive office square footage and total residence square footage",
+    "Full-year receipts for rent or Form 1098 mortgage interest, property tax, home insurance, and utilities",
+    "Completed Form 8829 attached to Form 1040 (plus depreciation basis records if you own the home)"
+  ],
+  "eligibility_summary": "Under the regular method on Form 8829, qualifying freelancers deduct direct expenses for the dedicated office room in full plus the business square-footage percentage of indirect home costs (rent or mortgage interest, real estate taxes, homeowners or renters insurance, utilities, and home depreciation). Unused losses may carry forward to future years.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 8829; Form 1040 Schedule C, Line 30; IRS Pub. 587",
+  "keywords": [
+    "apartment rent",
+    "mortgage interest",
+    "renters insurance",
+    "electric bill",
+    "gas utility",
+    "water bill",
+    "homeowners insurance",
+    "hoa fee",
+    "property tax"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r026",
+  "schedule_c_line": "Line 30",
+  "source_bytes": 440299,
+  "source_sha256": "555795551bc8bb51cf7bde420ef1e033265f598b4e99adb6d8c53aa64b8362af",
+  "source_url": "https://www.irs.gov/publications/p587",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 4200,
+      "description": "Annual indirect home rent and utilities ($28,000) with 15 percent exclusive home office area",
+      "eligible": true,
+      "expense_amount": 28000,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 15
+      }
+    },
+    {
+      "deductible_amount": 650,
+      "description": "Direct painting and electrical outlet repair inside the exclusive office room",
+      "eligible": true,
+      "expense_amount": 650,
+      "formula": "full",
+      "params": {}
+    }
+  ],
+  "title": "Home Office Deduction — Regular Actual Expense Method (Form 8829)",
+  "treatment_flag": "mixed_use_allocation"
+}

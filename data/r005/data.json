@@ -1,0 +1,63 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting owner draws or transfers to yourself as contract labor",
+    "Failure to file required Form 1099-NEC returns or misclassifying W-2 employees as contractors"
+  ],
+  "documentation_required": [
+    "Signed Form W-9 (U.S. contractors) or Form W-8BEN (foreign contractors performing work outside the U.S.)",
+    "Contractor invoices and bank transfer or check confirmation records",
+    "Filed Form 1099-NEC copies where required by IRS reporting rules"
+  ],
+  "eligibility_summary": "Amounts paid to independent contractors and freelancers who perform services for your business (designers, editors, developers, virtual assistants) are deductible on Schedule C Line 11. Per 2026 Schedule C instructions, the information reporting limit for certain Form 1099-NEC payments increased from $600 to $2,000; collect Form W-9 before paying U.S. contractors.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 11; Form 1099-NEC",
+  "keywords": [
+    "upwork",
+    "fiverr",
+    "toptal",
+    "contractor",
+    "subcontractor",
+    "video editor",
+    "virtual assistant",
+    "freelance design",
+    "copywriter",
+    "1099-nec"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r005",
+  "schedule_c_line": "Line 11",
+  "source_bytes": 99768,
+  "source_sha256": "bb380318fa4cd0acfcb41fd241a5e544b35c8145e9f96dc71b382b2b1708edba",
+  "source_url": "https://www.irs.gov/forms-pubs/about-form-1099-nec",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 3200,
+      "description": "Subcontractor invoice for freelance video editing with W-9 on file",
+      "eligible": true,
+      "expense_amount": 3200,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Personal owner draw transferred to personal checking account",
+      "eligible": false,
+      "expense_amount": 4000,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Contract Labor and 1099-NEC Subcontractors",
+  "treatment_flag": "full_deduction"
+}

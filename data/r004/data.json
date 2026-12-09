@@ -1,0 +1,63 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Reporting net payouts on Line 1 and then deducting platform commissions a second time on Line 10",
+    "Deducting commissions paid to yourself as a sole proprietor"
+  ],
+  "documentation_required": [
+    "Annual platform fee summary statements (Upwork, Etsy, Fiverr, Gumroad, rideshare tax summaries)",
+    "Reconciliation showing Line 1 gross receipts match gross pre-commission volume",
+    "Form 1099-NEC copies if commissions paid to an individual sales agent reach the IRS reporting limit"
+  ],
+  "eligibility_summary": "Commissions and marketplace referral fees withheld or charged by freelance platforms, affiliate networks, sales agents, or booking marketplaces are deductible on Schedule C Line 10 provided gross receipts on Line 1 include the full pre-fee amount.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 10; IRS Pub. 334",
+  "keywords": [
+    "upwork fee",
+    "fiverr fee",
+    "etsy fee",
+    "gumroad fee",
+    "patreon fee",
+    "substack fee",
+    "affiliate commission",
+    "referral fee",
+    "booking fee",
+    "marketplace fee"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r004",
+  "schedule_c_line": "Line 10",
+  "source_bytes": 674219,
+  "source_sha256": "7782d934f091e4723b32459a37ee82df4531683470066c5829e30cd1bd7e938e",
+  "source_url": "https://www.irs.gov/publications/p334",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 1420,
+      "description": "Platform service commissions reported alongside gross Line 1 revenue",
+      "eligible": true,
+      "expense_amount": 1420,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Commission already netted out of Line 1 reported income (no double deduction)",
+      "eligible": false,
+      "expense_amount": 600,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Commissions and Platform Referral Fees",
+  "treatment_flag": "full_deduction"
+}

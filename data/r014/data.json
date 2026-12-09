@@ -1,0 +1,64 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting personal apartment rent on Line 20b instead of computing Form 8829 / Line 30 home office",
+    "Expensing a capital lease-to-own agreement as pure equipment rent"
+  ],
+  "documentation_required": [
+    "Lease agreement, coworking membership agreement, or studio rental invoice",
+    "Equipment rental receipts specifying rental dates and business project",
+    "Proof that the rented space or equipment is not an equity-building installment purchase"
+  ],
+  "eligibility_summary": "Rent paid for external office space, coworking desks, production studios, or storage units for business inventory is deductible on Schedule C Line 20b. Short-term rentals of cameras, audio gear, vehicles, or machinery are deductible on Line 20a. Do not report home office rent here (use Line 30).",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 20a (Vehicles/Equipment) & Line 20b (Other Business Property)",
+  "keywords": [
+    "wework",
+    "regus",
+    "industrious",
+    "coworking",
+    "peerspace",
+    "lensrentals",
+    "sharegrid",
+    "studio rental",
+    "storage unit",
+    "public storage",
+    "office rent"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r014",
+  "schedule_c_line": "Line 20a / 20b",
+  "source_bytes": 344455,
+  "source_sha256": "1f0bcf9bf2a2f12df637d5a71353e1689283527bc98a02cd49976c18aa254b9d",
+  "source_url": "https://www.irs.gov/instructions/i1040sc",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 4200,
+      "description": "Dedicated coworking desk membership for 12 months ($350/mo)",
+      "eligible": true,
+      "expense_amount": 4200,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 380,
+      "description": "Weekend cinema lens rental for a client commercial shoot",
+      "eligible": true,
+      "expense_amount": 380,
+      "formula": "full",
+      "params": {}
+    }
+  ],
+  "title": "Coworking Space and Equipment Rentals",
+  "treatment_flag": "full_deduction"
+}

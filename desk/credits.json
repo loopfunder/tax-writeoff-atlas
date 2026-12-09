@@ -1,0 +1,223 @@
+{
+  "schema": "loopfunder-desk-credits-v1",
+  "slug": "tax-writeoff-atlas",
+  "source": "https://loopfunder.com/api/desk?action=board&project=tax-writeoff-atlas",
+  "items": {
+    "r001": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r002": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r003": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r004": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r005": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r006": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r007": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r008": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r009": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r010": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r011": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r012": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r013": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r014": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r015": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r016": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r017": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r018": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r019": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r020": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r021": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r022": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r023": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r024": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r025": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r026": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r027": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r028": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r029": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r030": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r031": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r032": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r033": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r034": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r035": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    },
+    "r036": {
+      "maker": "~tax-atlas-curator",
+      "makers": [
+        "~tax-atlas-curator"
+      ]
+    }
+  }
+}

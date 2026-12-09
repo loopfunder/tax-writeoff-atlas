@@ -1,0 +1,67 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Claiming personal social media boosts or non-business event tickets as advertising",
+    "Deducting political campaign contributions or lobbying costs on Line 8"
+  ],
+  "documentation_required": [
+    "Ad platform invoices and monthly billing statements showing business account details",
+    "Receipts for print materials, domain promotional campaigns, or agency contracts",
+    "Proof of business purpose linking the campaign to your trade or service"
+  ],
+  "eligibility_summary": "Ordinary and necessary costs to promote your trade or business, including digital ad campaigns, print flyers, sponsorship listings, email marketing platforms, and promotional branding, are fully deductible on Schedule C Line 8. Goodwill advertising that keeps your business name before the public qualifies if directly tied to business income.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 8; IRS Pub. 334",
+  "keywords": [
+    "google ads",
+    "meta ads",
+    "facebook ads",
+    "instagram ads",
+    "linkedin ads",
+    "mailchimp",
+    "convertkit",
+    "kit.com",
+    "beehiiv",
+    "vistaprint",
+    "tiktok ads",
+    "reddit ads",
+    "advertising",
+    "sponsorship"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r001",
+  "schedule_c_line": "Line 8",
+  "source_bytes": 344455,
+  "source_sha256": "1f0bcf9bf2a2f12df637d5a71353e1689283527bc98a02cd49976c18aa254b9d",
+  "source_url": "https://www.irs.gov/instructions/i1040sc",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 1850,
+      "description": "Eligible annual search and social ad spend for client acquisition",
+      "eligible": true,
+      "expense_amount": 1850,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Ineligible political contribution disguised as local sponsorship",
+      "eligible": false,
+      "expense_amount": 500,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Advertising and Marketing Expenses",
+  "treatment_flag": "full_deduction"
+}

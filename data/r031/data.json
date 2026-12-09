@@ -1,0 +1,59 @@
+{
+  "attested_original": true,
+  "category": "Retirement & Benefits",
+  "common_audit_flags": [
+    "Contributing to both a SIMPLE IRA and a Solo 401(k) or SEP-IRA in the same calendar year (exclusive plan rule)",
+    "Missing the October 1 plan establishment deadline for a new SIMPLE IRA"
+  ],
+  "documentation_required": [
+    "Form 5304-SIMPLE or Form 5305-SIMPLE adoption document signed before the plan deadline",
+    "Custodian contribution records separating salary reduction deferrals and employer match",
+    "Confirmation that no other qualified retirement plan was maintained for the same tax year"
+  ],
+  "eligibility_summary": "Self-employed owners with 100 or fewer employees may adopt a SIMPLE IRA plan (generally by October 1 for the calendar year). For 2026, employee salary reduction deferrals are limited to $17,000 ($18,100 for eligible small employers under SECURE 2.0), plus age 50+ catch-up of $4,000 ($5,250 for ages 60-63), alongside a required 2 percent nonelective or up to 3 percent matching employer contribution.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Schedule 1, Line 16; IRS SIMPLE IRA Plan & Pub. 560",
+  "keywords": [
+    "simple ira",
+    "simple-ira",
+    "5305-simple",
+    "5304-simple"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "freelancer",
+    "consultant",
+    "creator"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r031",
+  "schedule_c_line": "Schedule 1, Line 16",
+  "source_bytes": 128224,
+  "source_sha256": "672542a210442fe1820d2cc9287709bf1b441d0d84f33b72b9eb7ec9eee2dfc1",
+  "source_url": "https://www.irs.gov/retirement-plans/plan-sponsor/simple-ira-plan",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 17000,
+      "description": "2026 standard SIMPLE IRA employee elective deferral ($17,000 cap)",
+      "eligible": true,
+      "expense_amount": 17000,
+      "formula": "cap_limit",
+      "params": {
+        "cap": 17000
+      }
+    },
+    {
+      "deductible_amount": 17000,
+      "description": "Attempted $22,000 employee deferral under standard SIMPLE IRA capped at $17,000",
+      "eligible": true,
+      "expense_amount": 22000,
+      "formula": "cap_limit",
+      "params": {
+        "cap": 17000
+      }
+    }
+  ],
+  "title": "SIMPLE IRA Plan for Self-Employed",
+  "treatment_flag": "above_the_line"
+}

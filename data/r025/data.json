@@ -1,0 +1,74 @@
+{
+  "attested_original": true,
+  "category": "Home Office",
+  "common_audit_flags": [
+    "Claiming a dining table or shared living area that fails the strict exclusive-use test",
+    "Exceeding the 300 square foot ($1,500) cap or claiming simplified method alongside Form 8829 in the same year"
+  ],
+  "documentation_required": [
+    "Floor-plan measurement documenting square footage of the dedicated office area (up to 300 sq ft)",
+    "Photos or workspace notes confirming regular and exclusive business use (no dual personal bedroom/living-room use)",
+    "Schedule C Line 30 Simplified Method Worksheet"
+  ],
+  "eligibility_summary": "If part of your home is used regularly and exclusively as your principal place of business (or a place to meet clients in the normal course of business), the IRS simplified option allows a flat $5 per square foot deduction up to a maximum of 300 square feet ($1,500 maximum per year), limited to net business income before home office deduction. No Form 8829 depreciation calculation or future depreciation recapture applies.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 30; IRS Simplified Option for Home Office",
+  "keywords": [
+    "home office",
+    "simplified home office",
+    "workspace",
+    "rent allocation",
+    "desk area"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r025",
+  "schedule_c_line": "Line 30",
+  "source_bytes": 107106,
+  "source_sha256": "b1679b819a751dcb629cc8b84e5625e18a4def122d64d14c8bead5e889b9542d",
+  "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 900,
+      "description": "Exclusive 180 sq ft home office under IRS $5/sq ft simplified option",
+      "eligible": true,
+      "expense_amount": 0,
+      "formula": "home_office_simplified",
+      "params": {
+        "max_sq_ft": 300,
+        "rate": 5,
+        "sq_ft": 180
+      }
+    },
+    {
+      "deductible_amount": 1500,
+      "description": "Exclusive 420 sq ft home studio capped at 300 sq ft maximum ($1,500)",
+      "eligible": true,
+      "expense_amount": 0,
+      "formula": "home_office_simplified",
+      "params": {
+        "max_sq_ft": 300,
+        "rate": 5,
+        "sq_ft": 420
+      }
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Shared living room sofa used for both streaming TV and laptop work (fails exclusive use)",
+      "eligible": false,
+      "expense_amount": 0,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Home Office Deduction — Simplified Method",
+  "treatment_flag": "mixed_use_allocation"
+}

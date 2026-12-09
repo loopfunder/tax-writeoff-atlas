@@ -1,0 +1,65 @@
+{
+  "attested_original": true,
+  "category": "Above-the-Line & QBI",
+  "common_audit_flags": [
+    "Deducting self-employment tax directly on Schedule C instead of Schedule 1 Line 15",
+    "Forgetting to multiply net earnings by 92.35 percent before applying the 15.3 percent SE tax rate"
+  ],
+  "documentation_required": [
+    "Completed Schedule C showing net profit (Line 31)",
+    "Completed Schedule SE (Form 1040) computing total SE tax and the 50 percent deductible portion",
+    "Any W-2 Forms for the same year so Social Security wages already withheld reduce the $184,500 cap"
+  ],
+  "eligibility_summary": "Self-employed individuals with net earnings of $400 or more owe 15.3 percent self-employment tax (12.4 percent Social Security up to the 2026 wage base of $184,500 plus 2.9 percent Medicare) computed on 92.35 percent of net self-employment earnings. You deduct the employer-equivalent half of your self-employment tax as an adjustment to gross income on Schedule 1 Line 15.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Schedule SE (Form 1040); Schedule 1, Line 15; IRS Topic 554",
+  "keywords": [
+    "self-employment tax",
+    "schedule se",
+    "se tax",
+    "eftps",
+    "estimated tax"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r027",
+  "schedule_c_line": "Schedule 1, Line 15",
+  "source_bytes": 116698,
+  "source_sha256": "296175edeb32079acee84df10b955747cd8ac1f25bf456a13aa3fb9fc0dad899",
+  "source_url": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 7064.78,
+      "description": "Deductible half of 2026 SE tax on $100,000 Schedule C net profit ($100,000 * 0.9235 * 0.153 * 0.5)",
+      "eligible": true,
+      "expense_amount": 100000,
+      "formula": "se_tax_half",
+      "params": {
+        "net_earnings": 100000,
+        "ss_wage_base": 184500
+      }
+    },
+    {
+      "deductible_amount": 14786.69,
+      "description": "Deductible half of 2026 SE tax on $250,000 Schedule C net profit (Social Security capped at $184,500)",
+      "eligible": true,
+      "expense_amount": 250000,
+      "formula": "se_tax_half",
+      "params": {
+        "net_earnings": 250000,
+        "ss_wage_base": 184500
+      }
+    }
+  ],
+  "title": "Deductible Half of Self-Employment Tax",
+  "treatment_flag": "above_the_line"
+}

@@ -1,0 +1,65 @@
+{
+  "attested_original": true,
+  "category": "Above-the-Line & QBI",
+  "common_audit_flags": [
+    "Computing 20 percent on raw Schedule C Line 31 profit without subtracting half SE tax, SE health insurance, and SEP/Solo 401(k)",
+    "Claiming QBI on W-2 employee wages or C-corporation dividends"
+  ],
+  "documentation_required": [
+    "Completed Schedule C net profit reduced by deductible half SE tax, SE health insurance, and SE retirement contributions",
+    "Completed Form 8995 (simplified) or Form 8995-A (above taxable income phase-in)",
+    "Determination of Specified Service Trade or Business (SSTB) status when above the phase-in limit"
+  ],
+  "eligibility_summary": "Sole proprietors and single-member LLCs may deduct up to 20 percent of Qualified Business Income (QBI) on Form 1040 Line 13 using Form 8995, limited to 20 percent of taxable income before QBI and net capital gain. Under Form 8995 instructions, filers below the taxable income limit ($197,300 single/other or $394,600 married filing jointly in 2025 instructions; indexed annually, plus post-2025 Minimum Deduction for Active QBI) claim the simplified Form 8995 without SSTB or W-2 wage limits.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "IRC Section 199A; Form 8995 / Form 8995-A; IRS QBI Guidance",
+  "keywords": [
+    "qbi",
+    "section 199a",
+    "form 8995",
+    "qualified business income",
+    "pass-through deduction"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r032",
+  "schedule_c_line": "Form 1040, Line 13",
+  "source_bytes": 159065,
+  "source_sha256": "ceca02c514e81e067b8dc488f042aaacc03a1cede7263f9b55b3b7313d9128ce",
+  "source_url": "https://www.irs.gov/instructions/i8995",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 17000,
+      "description": "20 percent QBI deduction on $85,000 adjusted QBI with $92,000 taxable income",
+      "eligible": true,
+      "expense_amount": 85000,
+      "formula": "qbi_20_percent",
+      "params": {
+        "qbi": 85000,
+        "taxable_income": 92000
+      }
+    },
+    {
+      "deductible_amount": 14000,
+      "description": "20 percent QBI deduction limited by lower taxable income ($70,000 taxable vs $85,000 QBI)",
+      "eligible": true,
+      "expense_amount": 85000,
+      "formula": "qbi_20_percent",
+      "params": {
+        "qbi": 85000,
+        "taxable_income": 70000
+      }
+    }
+  ],
+  "title": "Qualified Business Income (QBI) Deduction — Section 199A",
+  "treatment_flag": "qbi_deduction"
+}

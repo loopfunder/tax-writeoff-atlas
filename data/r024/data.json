@@ -1,0 +1,56 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Cash-basis freelancers trying to deduct unpaid client invoices that were never reported as income",
+    "Deducting personal loans to friends or family as business bad debts"
+  ],
+  "documentation_required": [
+    "Accrual-method accounting records proving the invoice was previously recognized in taxable income",
+    "Collection correspondence, demand notices, or bankruptcy filings proving worthlessness",
+    "Signed client contract and original billing invoice"
+  ],
+  "eligibility_summary": "An accrual-method business may deduct a wholly or partially worthless business bad debt on Schedule C only if the unpaid invoice amount was previously included in gross income. Cash-method freelancers who never received payment on an invoice NEVER included it in income and therefore CANNOT claim a bad debt deduction for uncollected services.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Part V; IRS Topic 453",
+  "keywords": [
+    "bad debt",
+    "uncollectible invoice",
+    "written off invoice",
+    "collections writeoff",
+    "bankruptcy claim"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "freelancer",
+    "developer",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r024",
+  "schedule_c_line": "Part V",
+  "source_bytes": 102735,
+  "source_sha256": "73df66a184d7920149c2d515676ccc35e98e89e6fe88518f4c26ee8673da050e",
+  "source_url": "https://www.irs.gov/taxtopics/tc453",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 2400,
+      "description": "Accrual-method studio writing off a $2,400 invoice previously recognized in gross income after client bankruptcy",
+      "eligible": true,
+      "expense_amount": 2400,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Cash-method freelancer with an unpaid $2,400 invoice never included in reported income",
+      "eligible": false,
+      "expense_amount": 2400,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Business Bad Debts (Accrual-Method Filers)",
+  "treatment_flag": "full_deduction"
+}

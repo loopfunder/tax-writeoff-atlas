@@ -1,0 +1,65 @@
+{
+  "attested_original": true,
+  "category": "Retirement & Benefits",
+  "common_audit_flags": [
+    "Exceeding the $24,500 annual employee elective deferral limit across a day-job W-2 401(k) and a Solo 401(k) combined",
+    "Missing the mandatory Form 5500-EZ filing once plan balance crosses $250,000"
+  ],
+  "documentation_required": [
+    "Executed Solo 401(k) plan document and trust adoption agreement",
+    "Custodian deposit confirmations distinguishing employee elective deferrals from employer profit-sharing contributions",
+    "Form 5500-EZ filing once total plan assets exceed $250,000 at year-end"
+  ],
+  "eligibility_summary": "Owner-only businesses with no full-time common-law employees (other than a spouse) may contribute to a Solo 401(k) as both employee (up to 100 percent of earned income capped at $24,500 for 2026, plus $8,000 age 50+ catch-up or $11,250 for ages 60-63) and employer (up to 20 percent of net adjusted self-employment earnings), subject to the $72,000 combined 2026 defined contribution cap before catch-up.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Schedule 1, Line 16; IRS One-Participant 401(k) Plans & 2026 COLA",
+  "keywords": [
+    "solo 401k",
+    "solo 401(k)",
+    "individual 401k",
+    "i401k",
+    "guideline",
+    "carry solo",
+    "fidelity solo",
+    "schwab individual 401k"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r030",
+  "schedule_c_line": "Schedule 1, Line 16",
+  "source_bytes": 104518,
+  "source_sha256": "2934ed6bb59f7af8c534647a12893e8d86fdfa24dad87b5e94c75c0c5bb434b4",
+  "source_url": "https://www.irs.gov/retirement-plans/one-participant-401k-plans",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 42000,
+      "description": "Combined 2026 Solo 401(k) employee deferral + employer contribution ($42,000) under $72,000 ceiling",
+      "eligible": true,
+      "expense_amount": 42000,
+      "formula": "cap_limit",
+      "params": {
+        "cap": 72000
+      }
+    },
+    {
+      "deductible_amount": 72000,
+      "description": "Under-50 total Solo 401(k) contribution of $75,000 capped at $72,000 for 2026",
+      "eligible": true,
+      "expense_amount": 75000,
+      "formula": "cap_limit",
+      "params": {
+        "cap": 72000
+      }
+    }
+  ],
+  "title": "One-Participant (Solo) 401(k) Contribution",
+  "treatment_flag": "above_the_line"
+}

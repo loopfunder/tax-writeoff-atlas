@@ -1,0 +1,65 @@
+{
+  "attested_original": true,
+  "category": "Equipment & Depreciation",
+  "common_audit_flags": [
+    "Claiming bonus depreciation on assets acquired from a related party or not placed in service before year-end",
+    "Failing to recapture depreciation when business use of listed property drops to 50 percent or below"
+  ],
+  "documentation_required": [
+    "Acquisition contract or receipt proving acquisition date and placed-in-service date",
+    "Asset ledger tracking cost basis, MACRS class life, and business-use percentage",
+    "Form 4562 Line 14 calculation and election records if electing out"
+  ],
+  "eligibility_summary": "Under Form 4562 instructions, qualified depreciable business property (MACRS recovery period of 20 years or less, including computers, cameras, studio lighting, and machinery) acquired and placed in service after January 19, 2025 is eligible for a 100 percent special depreciation allowance (40 percent for property acquired before January 20, 2025). Unlike Section 179, bonus depreciation is not limited by active business net income.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 13; Form 4562 Line 14",
+  "keywords": [
+    "sony cinema",
+    "canon pro",
+    "red camera",
+    "aputure",
+    "standing desk",
+    "herman miller",
+    "audio interface",
+    "3d printer",
+    "laser cutter",
+    "mac studio"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r007",
+  "schedule_c_line": "Line 13",
+  "source_bytes": 334736,
+  "source_sha256": "87ee02e7d82cdea6509a5ae279831f6411356a39375ff6c5eed32a9f69f9b35b",
+  "source_url": "https://www.irs.gov/instructions/i4562",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 4200,
+      "description": "100 percent special depreciation on $4,200 camera rig acquired in 2026 for 100 percent studio production",
+      "eligible": true,
+      "expense_amount": 4200,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 2400,
+      "description": "80 percent business-use allocation on $3,000 editing display placed in service in 2026",
+      "eligible": true,
+      "expense_amount": 3000,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 80
+      }
+    }
+  ],
+  "title": "Special (Bonus) Depreciation Allowance",
+  "treatment_flag": "capital_or_depreciation"
+}

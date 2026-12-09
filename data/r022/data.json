@@ -1,0 +1,67 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting merchant fees when Line 1 already reports only net post-fee bank deposits",
+    "Claiming personal checking account overdraft fees as business expenses"
+  ],
+  "documentation_required": [
+    "Monthly business bank statements showing account maintenance and wire fees",
+    "Annual merchant processor fee statements reconciling Form 1099-K gross volume to net deposits",
+    "Foreign exchange fee records for international client invoices"
+  ],
+  "eligibility_summary": "Dedicated business checking account maintenance fees, wire transfer fees, foreign currency conversion charges, and merchant card processing fees (such as Stripe, Square, or PayPal processing fees) are fully deductible as Other Expenses on Schedule C Part V when gross receipts on Line 1 are reported before fees.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Part V (Other Expenses); IRS Pub. 334",
+  "keywords": [
+    "stripe fee",
+    "stripe processing",
+    "processing fee",
+    "paypal fee",
+    "square fee",
+    "wise fee",
+    "wire transfer fee",
+    "bank fee",
+    "mercury bank",
+    "relay bank",
+    "merchant fee",
+    "chargeback fee",
+    "fx fee"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "developer",
+    "creator",
+    "consultant",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r022",
+  "schedule_c_line": "Part V",
+  "source_bytes": 674219,
+  "source_sha256": "7782d934f091e4723b32459a37ee82df4531683470066c5829e30cd1bd7e938e",
+  "source_url": "https://www.irs.gov/publications/p334",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 1210,
+      "description": "Annual card processing fees ($1,120) plus wire fees ($90) on gross-reported invoices",
+      "eligible": true,
+      "expense_amount": 1210,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Personal savings account fee unrelated to business operations",
+      "eligible": false,
+      "expense_amount": 35,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Bank Service Charges and Merchant Processing Fees",
+  "treatment_flag": "full_deduction"
+}

@@ -1,0 +1,66 @@
+{
+  "attested_original": true,
+  "category": "Vehicle & Travel",
+  "common_audit_flags": [
+    "Double-dipping by claiming gas or auto insurance receipts while also using the standard mileage rate",
+    "Deducting 100 percent of auto expenses without separating personal driving percentage"
+  ],
+  "documentation_required": [
+    "Mileage log proving the exact business-use percentage for the tax year",
+    "Itemized receipts for fuel, maintenance, auto insurance, and lease or registration charges",
+    "Depreciation basis records if claiming actual depreciation on Form 4562"
+  ],
+  "eligibility_summary": "Instead of the standard mileage rate, you may deduct the business-use percentage of actual vehicle operating expenses including gasoline, oil, tires, repairs, insurance, registration, lease payments, and depreciation. You cannot claim both standard mileage and actual expenses for the same vehicle in the same tax year.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 9 & Part IV; IRS Topic 510; Pub. 463",
+  "keywords": [
+    "shell oil",
+    "chevron",
+    "exxon",
+    "bp gas",
+    "jiffy lube",
+    "discount tire",
+    "geico",
+    "progressive",
+    "state farm auto",
+    "car wash",
+    "autozone",
+    "firestone"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "freelancer",
+    "consultant",
+    "rideshare",
+    "creator"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r003",
+  "schedule_c_line": "Line 9",
+  "source_bytes": 104827,
+  "source_sha256": "3bb61f9fc8a0c5a55e19335322437def4781be801f250353e9a6692d51ffd2ad",
+  "source_url": "https://www.irs.gov/taxtopics/tc510",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 4160,
+      "description": "Annual actual auto operating costs ($6,400) with 65 percent documented business mileage",
+      "eligible": true,
+      "expense_amount": 6400,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 65
+      }
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Ineligible traffic speeding ticket incurred during a delivery shift",
+      "eligible": false,
+      "expense_amount": 240,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Actual Car and Truck Expenses",
+  "treatment_flag": "mixed_use_allocation"
+}

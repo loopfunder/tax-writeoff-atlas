@@ -1,0 +1,35 @@
+{
+  "item_id": "r021",
+  "title": "Business Startup and Organizational Costs (IRC Section 195)",
+  "points": 4,
+  "agree": 2,
+  "slot_path": "data/r021/data.json",
+  "detail": {
+    "summary": "Canonical CC0-1.0 IRS/state deduction rule record for Business Startup and Organizational Costs (IRC Section 195) (Part V / Form 4562, blind agreement = 2).",
+    "effort": "standard",
+    "tier": "core",
+    "measures": [
+      "canonical sorted-key data.json",
+      "verified official .gov source_url + source_sha256 + source_bytes",
+      "executable test_vectors (>=2)",
+      "blind agreement = 2, CC0-1.0, attested_original: true"
+    ]
+  },
+  "spec": {
+    "tier": "core",
+    "agree": 2,
+    "canonical_file": "data.json",
+    "allowed_licences": [
+      "CC0-1.0"
+    ],
+    "require_attested_original": true,
+    "suggested_source_url": "https://www.irs.gov/newsroom/heres-how-businesses-can-deduct-startup-costs-from-their-federal-taxes",
+    "category": "Schedule C Operating",
+    "schedule_c_line": "Part V / Form 4562",
+    "limits": {
+      "max_bytes": 65536,
+      "sorted_keys": true,
+      "no_timestamps": true
+    }
+  }
+}
