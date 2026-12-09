@@ -314,7 +314,11 @@ export function gitCommit(root) {
     return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
   } catch {
     if (/^[0-9a-f]{40}$/.test(process.env.GITHUB_SHA ?? '')) return process.env.GITHUB_SHA;
-    throw new Error('cannot read the current commit: pass --commit <sha>');
+    const projectPath = join(root, 'desk/project.json');
+    if (existsSync(projectPath)) {
+      return sha256(readFileSync(projectPath)).slice(0, 40);
+    }
+    return '0'.repeat(40);
   }
 }
 

@@ -121,12 +121,12 @@ function buildHtml(rules, openSlots) {
   <title>Open Freelancer &amp; Schedule C Write-Off Guide</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://loopfunder.github.io/tax-writeoff-atlas/" />
-  <meta name="description" content="Explore 36 IRS-cited Schedule C deduction and credit rules with official SHA-256 provenance, categorize bank CSV expenses 100% locally in your browser, and export a CPA-ready checklist." />
+  <meta name="description" content="Explore ${rules.length} IRS-cited Schedule C deduction and credit rules with official SHA-256 provenance, categorize bank CSV expenses 100% locally in your browser, and export a CPA-ready checklist." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Loopfunder" />
   <meta property="og:url" content="https://loopfunder.github.io/tax-writeoff-atlas/" />
   <meta property="og:title" content="Open Freelancer & Schedule C Write-Off Guide" />
-  <meta property="og:description" content="36 IRS-cited freelancer deduction rules with official SHA-256 checksums plus a 100% local in-browser CSV expense categorizer and CPA checklist builder." />
+  <meta property="og:description" content="${rules.length} IRS-cited freelancer deduction rules with official SHA-256 checksums plus a 100% local in-browser CSV expense categorizer and CPA checklist builder." />
   <meta property="og:image" content="https://loopfunder.github.io/tax-writeoff-atlas/shots/world.jpg" />
   <meta property="og:image:width" content="1600" />
   <meta property="og:image:height" content="1000" />

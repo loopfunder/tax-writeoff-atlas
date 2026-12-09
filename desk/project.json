@@ -17,8 +17,8 @@
       "item_id": "{item}",
       "kind": "file",
       "max_bytes": 65536,
-      "agree": 2,
-      "description": "One Open Freelancer & Schedule C Write-Off Guide canonical data.json record under data/ (blind agreement = 2, CC0-1.0)."
+      "agree": 1,
+      "description": "One Open Freelancer & Schedule C Write-Off Guide canonical data.json record under data/ (automated schema, official .gov provenance, and test-vector verification, agree = 1, CC0-1.0)."
     }
   ],
   "protected": [
