@@ -7,13 +7,16 @@ import { evaluateTestVector, verifySubmission } from '../tools/desk-check/data-f
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
-test('all 36 merged rules (r001..r036) pass verifySubmission and executable test_vectors', () => {
+test('all populated rules pass verifySubmission and executable test_vectors', () => {
   const dirs = readdirSync(join(ROOT, 'data'))
     .filter((d) => /^r\d{3}$/.test(d) && existsSync(join(ROOT, 'data', d, 'data.json')))
     .sort();
-  assert.equal(dirs.length, 36, 'expected 36 verified rules');
+  assert.ok(dirs.length >= 36, `expected at least 36 verified rules, got ${dirs.length}`);
   assert.equal(dirs[0], 'r001');
-  assert.equal(dirs[35], 'r036');
+  for (let i = 1; i <= 36; i += 1) {
+    const id = `r${String(i).padStart(3, '0')}`;
+    assert.ok(dirs.includes(id), `missing seed rule ${id}`);
+  }
 
   for (const id of dirs) {
     const raw = readFileSync(join(ROOT, 'data', id, 'data.json'), 'utf8');
@@ -27,12 +30,22 @@ test('all 36 merged rules (r001..r036) pass verifySubmission and executable test
   }
 });
 
-test('all 60 desk/items specs exist (36 merged + 24 open r037..r060) and desk/credits.json covers r001..r036', () => {
+test('all 60 desk/items specs exist, open slots r037..r060 use agree: 1, and desk/credits.json covers r001..r036', () => {
+  const project = JSON.parse(readFileSync(join(ROOT, 'desk/project.json'), 'utf8'));
+  assert.equal(project.slots[0].agree, 1);
+
   const specs = readdirSync(join(ROOT, 'desk/items')).filter((n) => n.endsWith('.json')).sort();
   assert.equal(specs.length, 60);
+  for (let i = 37; i <= 60; i += 1) {
+    const id = `r${String(i).padStart(3, '0')}`;
+    const item = JSON.parse(readFileSync(join(ROOT, 'desk/items', `${id}.json`), 'utf8'));
+    assert.equal(item.agree, 1, `${id} top-level agree must be 1`);
+    assert.equal(item.spec?.agree, 1, `${id} spec.agree must be 1`);
+  }
+
   const credits = JSON.parse(readFileSync(join(ROOT, 'desk/credits.json'), 'utf8'));
   assert.equal(credits.schema, 'loopfunder-desk-credits-v1');
-  assert.equal(Object.keys(credits.items).length, 36);
+  assert.ok(Object.keys(credits.items).length >= 36);
   for (let i = 1; i <= 36; i += 1) {
     const id = `r${String(i).padStart(3, '0')}`;
     assert.equal(credits.items[id]?.maker, '~tax-atlas-curator');

@@ -116,7 +116,8 @@ export function buildDataCatalog({
     const idx = indexById.get(id) ?? null;
     const licence = doc.licence ?? idx?.licence ?? LICENCE.allowed[0];
     const deskCredit = creditsMap.get(id) ?? null;
-    const maker = deskCredit?.maker ?? idx?.builder ?? idx?.handle ?? resolveMakerFromMeta(doc) ?? null;
+    const rawMaker = deskCredit?.maker ?? idx?.builder ?? idx?.handle ?? resolveMakerFromMeta(doc) ?? null;
+    const maker = rawMaker ?? (allowUnverifiedMakers ? '~pending-contributor' : null);
     const verifiedDeskMaker = Boolean(deskCredit?.maker);
     const makers = deskCredit?.makers?.length
       ? deskCredit.makers

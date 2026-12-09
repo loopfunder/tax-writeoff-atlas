@@ -2,7 +2,7 @@
   "item_id": "r044",
   "title": "Cost of Goods Sold (COGS) and Small-Business Inventory",
   "points": 6,
-  "agree": 2,
+  "agree": 1,
   "slot_path": "data/r044/data.json",
   "detail": {
     "summary": "Extract canonical CC0-1.0 rule for makers and e-commerce sole proprietors tracking raw materials, freight-in, and small business inventory accounting under IRS Pub. 334.",
@@ -12,12 +12,12 @@
       "canonical sorted-key data.json (LF trailing newline, <65536 bytes)",
       "live-fetched official irs.gov or state .gov source_url with exact source_sha256, source_bytes, fetch_date",
       "at least 2 deterministic test_vectors verified by evaluateTestVector()",
-      "blind agreement = 2, CC0-1.0, attested_original: true"
+      "automated schema + test-vector verification (agree = 1), CC0-1.0, attested_original: true"
     ]
   },
   "spec": {
     "tier": "contributor",
-    "agree": 2,
+    "agree": 1,
     "canonical_file": "data.json",
     "allowed_licences": [
       "CC0-1.0"
