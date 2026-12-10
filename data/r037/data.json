@@ -1,0 +1,86 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Deducting more than $25 per recipient per year, for example writing off the full price of an $80 holiday basket given to one client",
+    "Splitting one client's gift between you and your spouse to claim two $25 limits (spouses are treated as one taxpayer)",
+    "Recording a gift to a client's family member as a separate $25 gift when it is really an indirect gift to the client",
+    "Missing records of the recipient's name and business relationship, the gift's cost and date, and the business reason"
+  ],
+  "documentation_required": [
+    "Receipt or invoice showing the cost of each gift and the date it was given",
+    "Gift log listing each recipient's name, title or business relationship, and the business reason for the gift",
+    "Separate records of incidental costs (engraving, gift wrap, packaging, insurance, shipping) that fall outside the $25 limit"
+  ],
+  "eligibility_summary": "Gifts you give in the course of your trade or business are deductible, but only up to $25 per recipient per tax year, counting direct and indirect gifts together. Gifts to a company meant for a particular person's eventual use, and gifts to a client's family member, generally count toward that person's $25. You and your spouse count as one giver. Incidental costs that add no substantial value, such as engraving, gift wrap, insurance and mailing, are not counted toward the $25 and are deductible separately. Items costing $4 or less that carry your name permanently and are widely distributed (pens, plastic bags and cases) and signs, display racks or promotional material for the recipient's business premises are not treated as gifts for the limit.",
+  "fetch_date": "2026-12-09",
+  "form_reference": "Form 1040 Schedule C, Line 27a (Part V Other expenses); IRS Pub. 463, Chapter 3 (Gifts); IRC Section 274(b)",
+  "keywords": [
+    "business gift",
+    "client gift",
+    "holiday gift",
+    "gift basket",
+    "thank-you gift",
+    "customer appreciation",
+    "gift card",
+    "edible arrangements",
+    "harry & david",
+    "promotional item",
+    "branded swag"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "consultant",
+    "creator",
+    "developer"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r037",
+  "schedule_c_line": "Line 27a",
+  "source_bytes": 849562,
+  "source_sha256": "b2818341bdd8f04d6699dc7fe00a14e8cc9236d9261613ce166f632007bc33c9",
+  "source_url": "https://www.irs.gov/publications/p463",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 25,
+      "description": "One $80 gourmet gift basket sent to a single client contact, capped at the $25 per-recipient limit",
+      "eligible": true,
+      "expense_amount": 80,
+      "formula": "cap_limit",
+      "params": {
+        "cap": 25
+      }
+    },
+    {
+      "deductible_amount": 18,
+      "description": "An $18 book given to one client during the year, under the $25 limit so fully deductible",
+      "eligible": true,
+      "expense_amount": 18,
+      "formula": "cap_limit",
+      "params": {
+        "cap": 25
+      }
+    },
+    {
+      "deductible_amount": 12.5,
+      "description": "Gift wrap and shipping for a client gift, an incidental cost outside the $25 limit",
+      "eligible": true,
+      "expense_amount": 12.5,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Second gift to the same client after the $25 limit for the year was already used",
+      "eligible": false,
+      "expense_amount": 40,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Business Gifts Deduction Limit ($25 Per Recipient)",
+  "treatment_flag": "full_deduction"
+}
