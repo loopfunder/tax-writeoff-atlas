@@ -1,0 +1,80 @@
+{
+  "attested_original": true,
+  "category": "Occupation-Specific",
+  "common_audit_flags": [
+    "Using the default CSV percentage when the cloud bill shows a different split between client projects and personal work.",
+    "Counting one hosting charge here and again under software subscriptions or office expenses.",
+    "Treating a domain bought from its previous owner like a routine annual renewal. Ask about capitalization before claiming the purchase price."
+  ],
+  "documentation_required": [
+    "Itemized invoices showing service dates, credits and payments. Match each domain, app or cloud project to its business use.",
+    "For shared accounts, a billing export by project or resource tag and a calculation that removes personal use.",
+    "Renewal notices and contracts that distinguish recurring service fees from asset purchases and advance payments."
+  ],
+  "eligibility_summary": "Start with the apps you already run for paying customers. Recurring charges for production hosting, DNS, domain renewals, TLS or code-signing certificates and app store developer memberships can qualify as ordinary and necessary operating costs. Claim only the business share for the applicable period. List eligible costs by type in Part V if you have not reported them elsewhere. Separate purchases of existing domains, multiyear prepayments and software development costs for review before expensing them.",
+  "fetch_date": "2026-12-11",
+  "form_reference": "2026 Schedule C (Form 1040), Part V, lines 48 and 27b. See Technology and software tools, IRS Pub. 334 ch. 8 and Pub. 538 on prepaid expenses.",
+  "keywords": [
+    "production hosting",
+    "production cloud hosting",
+    "domain renewal",
+    "domain name renewal",
+    "dns hosting",
+    "managed dns",
+    "code signing certificate",
+    "code-signing certificate",
+    "tls certificate renewal",
+    "app store developer membership",
+    "developer program renewal"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "developer",
+    "freelancer"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r038",
+  "schedule_c_line": "Part V",
+  "source_bytes": 344741,
+  "source_sha256": "5c45a90cbd43e8d767e8b342139aa94776efd7d4611fac7161096cf848f529d9",
+  "source_url": "https://www.irs.gov/instructions/i1040sc",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 198,
+      "description": "Annual developer membership and signing service used only for a paid app, both covering this calendar year.",
+      "eligible": true,
+      "expense_amount": 198,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 84.3,
+      "description": "Of a monthly hosting bill, project tags trace 75% to a client app and 25% to a personal site.",
+      "eligible": true,
+      "expense_amount": 112.4,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 75
+      }
+    },
+    {
+      "deductible_amount": 0,
+      "description": "The same registrar also renews a family blog domain with no business use.",
+      "eligible": false,
+      "expense_amount": 24,
+      "formula": "ineligible",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "A production hosting invoice was already included in office expenses. The additional Part V amount is zero.",
+      "eligible": false,
+      "expense_amount": 65,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Domain Renewals, Cloud Hosting and Code Signing for Developers",
+  "treatment_flag": "mixed_use_allocation"
+}
