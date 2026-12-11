@@ -1,0 +1,96 @@
+{
+  "attested_original": true,
+  "category": "Occupation-Specific",
+  "common_audit_flags": [
+    "Deducting fees from a bank payout that already excludes them, or adding Form 1099-K amounts to fares you already recorded.",
+    "Counting a toll account refill and the individual tolls, or using the CSV percentage without checking the trip history.",
+    "Treating a city parking ticket as a parking fee, even if you received it while making a delivery."
+  ],
+  "documentation_required": [
+    "Trip log with date, route, business purpose and miles, plus toll statements and parking receipts matched to individual trips.",
+    "Platform statements showing fares, fees, reimbursements and payouts. Reconcile them with deposits, cash receipts and any Forms 1099.",
+    "Receipts for passenger amenities with a note identifying what riders used and what you kept for personal use."
+  ],
+  "eligibility_summary": "Match each toll and parking charge to a business trip. You can claim those costs once on line 9 with either standard mileage or actual vehicle expenses. Exclude commuting and personal trips. Report gross business receipts on line 1 and qualifying platform commissions once on line 10. For example, $200 in fares less a $32 commission leaves a $168 deposit. Record $200 of receipts and $32 of fees. Track passenger supplies separately. Ordinary and necessary items such as tissues used only by riders may qualify on line 22.",
+  "fetch_date": "2026-12-11",
+  "form_reference": "2026 Schedule C (Form 1040), lines 1, 9, 10 and 22. See IRS Topic 510, Pub. 463 chs. 4–5 and Form 1099-K box 1a.",
+  "keywords": [
+    "delivery parking fee",
+    "courier parking fee",
+    "rideshare parking fee",
+    "delivery meter parking",
+    "delivery toll",
+    "rideshare toll",
+    "courier toll",
+    "driver platform fee",
+    "rideshare service fee",
+    "rideshare commission",
+    "delivery platform commission"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "rideshare",
+    "freelancer"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r040",
+  "schedule_c_line": "Line 9 / Line 10",
+  "source_bytes": 105112,
+  "source_sha256": "9f2b423adb182259a2b07f0e04c6afc46612645bfb5e64ed727e849b0664d006",
+  "source_url": "https://www.irs.gov/taxtopics/tc510",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 9.75,
+      "description": "An unreimbursed bridge toll for a customer delivery while using standard mileage.",
+      "eligible": true,
+      "expense_amount": 9.75,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 4.5,
+      "description": "Metered parking at a delivery address under the actual expense method, counted once.",
+      "eligible": true,
+      "expense_amount": 4.5,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 39,
+      "description": "Trip records identify $39 of business tolls on a $60 statement. That is 65% of the charges.",
+      "eligible": true,
+      "expense_amount": 60,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 65
+      }
+    },
+    {
+      "deductible_amount": 32,
+      "description": "A platform withholds a $32 commission from $200 in fares reported in full on line 1.",
+      "eligible": true,
+      "expense_amount": 32,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "A city fine for parking in a restricted zone while picking up an order.",
+      "eligible": false,
+      "expense_amount": 75,
+      "formula": "ineligible",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Garage parking at a regular workplace as part of a personal commute.",
+      "eligible": false,
+      "expense_amount": 12,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Rideshare and Delivery Driver Tolls, Parking and Platform Fees",
+  "treatment_flag": "mixed_use_allocation"
+}
