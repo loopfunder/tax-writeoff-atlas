@@ -1,0 +1,91 @@
+{
+  "attested_original": true,
+  "category": "Schedule C Operating",
+  "common_audit_flags": [
+    "Reporting dues from a separate W-2 job as a freelance business expense.",
+    "Deducting a country club membership because you use it for networking.",
+    "Using a generic percentage when the association provided a specific exclusion on its annual notice."
+  ],
+  "documentation_required": [
+    "Membership invoice, payment record and a note on how the group supports the work you do for clients.",
+    "The dues notice showing any nondeductible dollar amount or percentage. Keep the calculation of the balance.",
+    "If you also work for an employer, records showing how you split dues between employee work and your own business."
+  ],
+  "eligibility_summary": "Dues to a professional society, trade association or chamber of commerce may qualify if membership is ordinary and necessary for your business. For guild or union dues, isolate the share tied to self-employment. Remove any amount the organization identifies as nondeductible lobbying or political activity. List the qualifying balance in Part V. Exclude social and athletic club dues even if you meet clients there. The same exclusion applies when a principal purpose of a group is to provide entertainment or access to recreational facilities for members or guests.",
+  "fetch_date": "2026-12-11",
+  "form_reference": "2026 Schedule C (Form 1040) instructions, Part V, lines 48 and 27b. See 26 CFR § 1.274-2, IRS Pub. 463 ch. 2 and Pub. 557 on lobbying and political dues.",
+  "keywords": [
+    "trade association dues",
+    "professional society dues",
+    "professional association dues",
+    "chamber of commerce dues",
+    "bar association dues",
+    "independent contractor guild dues",
+    "freelance guild dues",
+    "self-employed union dues"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "all",
+    "freelancer",
+    "consultant",
+    "creator",
+    "developer",
+    "rideshare"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r042",
+  "schedule_c_line": "Part V",
+  "source_bytes": 236714,
+  "source_sha256": "29dd5390efdded4c657efc8c49a1a1c5497ef0371c3ded4826716aa11c1d7c34",
+  "source_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol4/pdf/CFR-2025-title26-vol4-sec1-274-2.pdf",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 120,
+      "description": "A freelance illustrator pays current-year professional society dues entirely for client work with no excluded charges.",
+      "eligible": true,
+      "expense_amount": 120,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 204,
+      "description": "A trade association identifies 15% of annual dues as nondeductible lobbying. The other 85% qualifies.",
+      "eligible": true,
+      "expense_amount": 240,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 85
+      }
+    },
+    {
+      "deductible_amount": 90,
+      "description": "A guild separately bills equal amounts for self-employed and employee work. Only the freelance half qualifies here.",
+      "eligible": true,
+      "expense_amount": 180,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 50
+      }
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Union dues relate exclusively to a separate job as a regular employee.",
+      "eligible": false,
+      "expense_amount": 210,
+      "formula": "ineligible",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "An athletic club hosts monthly business introductions. The membership dues are still excluded.",
+      "eligible": false,
+      "expense_amount": 420,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Professional Dues, Trade Associations and Union Fees",
+  "treatment_flag": "mixed_use_allocation"
+}
