@@ -240,3 +240,22 @@ test('the worksheet reconciles imported expenses against the original CSV row co
   const result = categorizeExpenses(statement.transactions, RULES, { inputRows: statement.inputRows });
   assert.match(buildCpaMarkdownChecklist(result), /1 of 3/);
 });
+
+test('preserve statement labels as text when opening a worksheet in a spreadsheet', () => {
+  const row = { date: '2026-02-01', description: '=2+2', notes: '+ branch, west', amount: 25 };
+  const statement = categorizeExpenses([row], RULES);
+  const csv = buildCpaCsvExport(statement);
+  assert.ok(csv.includes("2026-02-01,'=2+2,\"'+ branch, west\",25.00,,"), csv);
+  assert.equal(statement.items[0].description, '=2+2');
+  const invoice = { ...row, date: '@unknown', description: '  -credit', notes: 'vendor "A"' };
+  assert.ok(buildCpaCsvExport(categorizeExpenses([invoice], RULES)).includes("'@unknown,'  -credit,\"vendor \"\"A\"\"\""));
+});
+
+test('keep multiline merchant text and statement dates in one checklist row', () => {
+  const row = { date: 'April | May', description: 'North | South\n<Branch> [B](C)', notes: '', amount: 25 };
+  const text = buildCpaMarkdownChecklist(categorizeExpenses([row], RULES));
+  const line = text.split('\n').find(s=>s.includes('North'));
+  assert.equal(line.split('|').length, 8, line);
+  assert.match(line, /North &#124; South &lt;Branch&gt; &#91;B&#93;\(C\)/);
+  assert.ok(!line.includes('<Branch>'));
+});

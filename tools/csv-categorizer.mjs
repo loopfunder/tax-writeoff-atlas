@@ -325,6 +325,15 @@ export function formatMoney(n) {
   return `$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
+// One statement row must occupy exactly one table row. Keep punctuation
+// visible as text, including brackets copied from a payment processor.
+function receiptCell(value) {
+  return String(value || '-')
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/[|\[\]*_`~\\]/g, ch => '&#' + ch.charCodeAt(0) + ';');
+}
+
 export function buildCpaMarkdownChecklist(result) {
   const shareLabel = result.totals.mixedUsePct === null ? 'share unset' : result.totals.mixedUsePct + '% scenario';
   const lines = [
@@ -375,13 +384,20 @@ export function buildCpaMarkdownChecklist(result) {
     lines.push('| Date | Description | Gross | Est. Deductible | Line | Flag Note |');
     lines.push('| --- | --- | ---: | ---: | --- | --- |');
     for (const it of flagged) {
-      lines.push(`| ${it.date || '-'} | ${it.description.replace(/\|/g, '/')} | ${formatMoney(it.amount)} | ${formatMoney(it.estimated_deductible)} | ${it.schedule_c_line} | ${it.flag_note.replace(/\|/g, '/')} |`);
+      lines.push(`| ${receiptCell(it.date)} | ${receiptCell(it.description)} | ${formatMoney(it.amount)} | ${formatMoney(it.estimated_deductible)} | ${it.schedule_c_line} | ${it.flag_note.replace(/\|/g, '/')} |`);
     }
     lines.push('');
   }
 
   lines.push('---', `*${REVIEW_BADGE} — ${DISCLAIMER_LINE}*`, '');
   return lines.join('\n');
+}
+
+function statementText(value) {
+  // A leading apostrophe holds an imported text field as text in a
+  // spreadsheet. Amounts below are numeric and must stay numeric.
+  const s = String(value ?? '');
+  return /^[\s\uFEFF]*[=+@-]/.test(s) ? "'" + s : s;
 }
 
 function csvEscape(v) {
@@ -410,9 +426,9 @@ export function buildCpaCsvExport(result) {
   for (const it of result.items) {
     rows.push([
       REVIEW_BADGE,
-      it.date,
-      it.description,
-      it.notes,
+      statementText(it.date),
+      statementText(it.description),
+      statementText(it.notes),
       it.amount.toFixed(2),
       it.estimated_deductible === null ? '' : it.estimated_deductible.toFixed(2),
       it.rule_id || 'UNMATCHED',
