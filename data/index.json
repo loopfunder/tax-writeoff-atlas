@@ -4,8 +4,8 @@
   "generated_by": "tools/registry/build-data-index.mjs",
   "counts": {
     "total": 60,
-    "built": 36,
-    "open": 24
+    "built": 40,
+    "open": 20
   },
   "credits": [
     {
@@ -187,6 +187,26 @@
       "id": "r036",
       "title": "Washington State B&O Tax and Small Business Credit (WA DOR)",
       "maker": "~tax-atlas-curator"
+    },
+    {
+      "id": "r037",
+      "title": "Business Gifts Deduction Limit ($25 Per Recipient)",
+      "maker": "~kestrel-workshop"
+    },
+    {
+      "id": "r038",
+      "title": "Domain Renewals, Cloud Hosting and Code Signing for Developers",
+      "maker": "~loopfunder-team"
+    },
+    {
+      "id": "r040",
+      "title": "Rideshare and Delivery Driver Tolls, Parking and Platform Fees",
+      "maker": "~loopfunder-team"
+    },
+    {
+      "id": "r042",
+      "title": "Professional Dues, Trade Associations and Union Fees",
+      "maker": "~loopfunder-team"
     }
   ],
   "items": [
@@ -2837,18 +2857,182 @@
       "item_id": "r037",
       "title": "Business Gifts Deduction Limit ($25 Per Recipient)",
       "category": "contributor",
-      "built": false,
-      "builder": null,
-      "part": null
+      "built": true,
+      "builder": "~kestrel-workshop",
+      "part": {
+        "attested_original": true,
+        "category": "Schedule C Operating",
+        "common_audit_flags": [
+          "Deducting more than $25 per recipient per year, for example writing off the full price of an $80 holiday basket given to one client",
+          "Splitting one client's gift between you and your spouse to claim two $25 limits (spouses are treated as one taxpayer)",
+          "Recording a gift to a client's family member as a separate $25 gift when it is really an indirect gift to the client",
+          "Missing records of the recipient's name and business relationship, the gift's cost and date, and the business reason"
+        ],
+        "documentation_required": [
+          "Receipt or invoice showing the cost of each gift and the date it was given",
+          "Gift log listing each recipient's name, title or business relationship, and the business reason for the gift",
+          "Separate records of incidental costs (engraving, gift wrap, packaging, insurance, shipping) that fall outside the $25 limit"
+        ],
+        "eligibility_summary": "Gifts you give in the course of your trade or business are deductible, but only up to $25 per recipient per tax year, counting direct and indirect gifts together. Gifts to a company meant for a particular person's eventual use, and gifts to a client's family member, generally count toward that person's $25. You and your spouse count as one giver. Incidental costs that add no substantial value, such as engraving, gift wrap, insurance and mailing, are not counted toward the $25 and are deductible separately. Items costing $4 or less that carry your name permanently and are widely distributed (pens, plastic bags and cases) and signs, display racks or promotional material for the recipient's business premises are not treated as gifts for the limit.",
+        "fetch_date": "2026-12-09",
+        "form_reference": "Form 1040 Schedule C, Line 27a (Part V Other expenses); IRS Pub. 463, Chapter 3 (Gifts); IRC Section 274(b)",
+        "keywords": [
+          "business gift",
+          "client gift",
+          "holiday gift",
+          "gift basket",
+          "thank-you gift",
+          "customer appreciation",
+          "gift card",
+          "edible arrangements",
+          "harry & david",
+          "promotional item",
+          "branded swag"
+        ],
+        "licence": "CC0-1.0",
+        "occupations": [
+          "all",
+          "freelancer",
+          "consultant",
+          "creator",
+          "developer"
+        ],
+        "policyengine_url": "https://policyengine.org",
+        "rule_id": "r037",
+        "schedule_c_line": "Line 27a",
+        "source_bytes": 849562,
+        "source_sha256": "b2818341bdd8f04d6699dc7fe00a14e8cc9236d9261613ce166f632007bc33c9",
+        "source_url": "https://www.irs.gov/publications/p463",
+        "tax_year": 2026,
+        "test_vectors": [
+          {
+            "deductible_amount": 25,
+            "description": "One $80 gourmet gift basket sent to a single client contact, capped at the $25 per-recipient limit",
+            "eligible": true,
+            "expense_amount": 80,
+            "formula": "cap_limit",
+            "params": {
+              "cap": 25
+            }
+          },
+          {
+            "deductible_amount": 18,
+            "description": "An $18 book given to one client during the year, under the $25 limit so fully deductible",
+            "eligible": true,
+            "expense_amount": 18,
+            "formula": "cap_limit",
+            "params": {
+              "cap": 25
+            }
+          },
+          {
+            "deductible_amount": 12.5,
+            "description": "Gift wrap and shipping for a client gift, an incidental cost outside the $25 limit",
+            "eligible": true,
+            "expense_amount": 12.5,
+            "formula": "full",
+            "params": {}
+          },
+          {
+            "deductible_amount": 0,
+            "description": "Second gift to the same client after the $25 limit for the year was already used",
+            "eligible": false,
+            "expense_amount": 40,
+            "formula": "ineligible",
+            "params": {}
+          }
+        ],
+        "title": "Business Gifts Deduction Limit ($25 Per Recipient)",
+        "treatment_flag": "full_deduction"
+      }
     },
     {
       "id": "r038",
       "item_id": "r038",
-      "title": "Software Developer Domain, Cloud Hosting and Code-Signing Costs",
+      "title": "Domain Renewals, Cloud Hosting and Code Signing for Developers",
       "category": "contributor",
-      "built": false,
-      "builder": null,
-      "part": null
+      "built": true,
+      "builder": "~loopfunder-team",
+      "part": {
+        "attested_original": true,
+        "category": "Occupation-Specific",
+        "common_audit_flags": [
+          "Using the default CSV percentage when the cloud bill shows a different split between client projects and personal work.",
+          "Counting one hosting charge here and again under software subscriptions or office expenses.",
+          "Treating a domain bought from its previous owner like a routine annual renewal. Ask about capitalization before claiming the purchase price."
+        ],
+        "documentation_required": [
+          "Itemized invoices showing service dates, credits and payments. Match each domain, app or cloud project to its business use.",
+          "For shared accounts, a billing export by project or resource tag and a calculation that removes personal use.",
+          "Renewal notices and contracts that distinguish recurring service fees from asset purchases and advance payments."
+        ],
+        "eligibility_summary": "Start with the apps you already run for paying customers. Recurring charges for production hosting, DNS, domain renewals, TLS or code-signing certificates and app store developer memberships can qualify as ordinary and necessary operating costs. Claim only the business share for the applicable period. List eligible costs by type in Part V if you have not reported them elsewhere. Separate purchases of existing domains, multiyear prepayments and software development costs for review before expensing them.",
+        "fetch_date": "2026-12-11",
+        "form_reference": "2026 Schedule C (Form 1040), Part V, lines 48 and 27b. See Technology and software tools, IRS Pub. 334 ch. 8 and Pub. 538 on prepaid expenses.",
+        "keywords": [
+          "production hosting",
+          "production cloud hosting",
+          "domain renewal",
+          "domain name renewal",
+          "dns hosting",
+          "managed dns",
+          "code signing certificate",
+          "code-signing certificate",
+          "tls certificate renewal",
+          "app store developer membership",
+          "developer program renewal"
+        ],
+        "licence": "CC0-1.0",
+        "occupations": [
+          "developer",
+          "freelancer"
+        ],
+        "policyengine_url": "https://policyengine.org",
+        "rule_id": "r038",
+        "schedule_c_line": "Part V",
+        "source_bytes": 344741,
+        "source_sha256": "5c45a90cbd43e8d767e8b342139aa94776efd7d4611fac7161096cf848f529d9",
+        "source_url": "https://www.irs.gov/instructions/i1040sc",
+        "tax_year": 2026,
+        "test_vectors": [
+          {
+            "deductible_amount": 198,
+            "description": "Annual developer membership and signing service used only for a paid app, both covering this calendar year.",
+            "eligible": true,
+            "expense_amount": 198,
+            "formula": "full",
+            "params": {}
+          },
+          {
+            "deductible_amount": 84.3,
+            "description": "Of a monthly hosting bill, project tags trace 75% to a client app and 25% to a personal site.",
+            "eligible": true,
+            "expense_amount": 112.4,
+            "formula": "business_use_percent",
+            "params": {
+              "business_use_pct": 75
+            }
+          },
+          {
+            "deductible_amount": 0,
+            "description": "The same registrar also renews a family blog domain with no business use.",
+            "eligible": false,
+            "expense_amount": 24,
+            "formula": "ineligible",
+            "params": {}
+          },
+          {
+            "deductible_amount": 0,
+            "description": "A production hosting invoice was already included in office expenses. The additional Part V amount is zero.",
+            "eligible": false,
+            "expense_amount": 65,
+            "formula": "ineligible",
+            "params": {}
+          }
+        ],
+        "title": "Domain Renewals, Cloud Hosting and Code Signing for Developers",
+        "treatment_flag": "mixed_use_allocation"
+      }
     },
     {
       "id": "r039",
@@ -2864,9 +3048,104 @@
       "item_id": "r040",
       "title": "Rideshare and Delivery Driver Tolls, Parking and Platform Fees",
       "category": "contributor",
-      "built": false,
-      "builder": null,
-      "part": null
+      "built": true,
+      "builder": "~loopfunder-team",
+      "part": {
+        "attested_original": true,
+        "category": "Occupation-Specific",
+        "common_audit_flags": [
+          "Deducting fees from a bank payout that already excludes them, or adding Form 1099-K amounts to fares you already recorded.",
+          "Counting a toll account refill and the individual tolls, or using the CSV percentage without checking the trip history.",
+          "Treating a city parking ticket as a parking fee, even if you received it while making a delivery."
+        ],
+        "documentation_required": [
+          "Trip log with date, route, business purpose and miles, plus toll statements and parking receipts matched to individual trips.",
+          "Platform statements showing fares, fees, reimbursements and payouts. Reconcile them with deposits, cash receipts and any Forms 1099.",
+          "Receipts for passenger amenities with a note identifying what riders used and what you kept for personal use."
+        ],
+        "eligibility_summary": "Match each toll and parking charge to a business trip. You can claim those costs once on line 9 with either standard mileage or actual vehicle expenses. Exclude commuting and personal trips. Report gross business receipts on line 1 and qualifying platform commissions once on line 10. For example, $200 in fares less a $32 commission leaves a $168 deposit. Record $200 of receipts and $32 of fees. Track passenger supplies separately. Ordinary and necessary items such as tissues used only by riders may qualify on line 22.",
+        "fetch_date": "2026-12-11",
+        "form_reference": "2026 Schedule C (Form 1040), lines 1, 9, 10 and 22. See IRS Topic 510, Pub. 463 chs. 4–5 and Form 1099-K box 1a.",
+        "keywords": [
+          "delivery parking fee",
+          "courier parking fee",
+          "rideshare parking fee",
+          "delivery meter parking",
+          "delivery toll",
+          "rideshare toll",
+          "courier toll",
+          "driver platform fee",
+          "rideshare service fee",
+          "rideshare commission",
+          "delivery platform commission"
+        ],
+        "licence": "CC0-1.0",
+        "occupations": [
+          "rideshare",
+          "freelancer"
+        ],
+        "policyengine_url": "https://policyengine.org",
+        "rule_id": "r040",
+        "schedule_c_line": "Line 9 / Line 10",
+        "source_bytes": 105112,
+        "source_sha256": "9f2b423adb182259a2b07f0e04c6afc46612645bfb5e64ed727e849b0664d006",
+        "source_url": "https://www.irs.gov/taxtopics/tc510",
+        "tax_year": 2026,
+        "test_vectors": [
+          {
+            "deductible_amount": 9.75,
+            "description": "An unreimbursed bridge toll for a customer delivery while using standard mileage.",
+            "eligible": true,
+            "expense_amount": 9.75,
+            "formula": "full",
+            "params": {}
+          },
+          {
+            "deductible_amount": 4.5,
+            "description": "Metered parking at a delivery address under the actual expense method, counted once.",
+            "eligible": true,
+            "expense_amount": 4.5,
+            "formula": "full",
+            "params": {}
+          },
+          {
+            "deductible_amount": 39,
+            "description": "Trip records identify $39 of business tolls on a $60 statement. That is 65% of the charges.",
+            "eligible": true,
+            "expense_amount": 60,
+            "formula": "business_use_percent",
+            "params": {
+              "business_use_pct": 65
+            }
+          },
+          {
+            "deductible_amount": 32,
+            "description": "A platform withholds a $32 commission from $200 in fares reported in full on line 1.",
+            "eligible": true,
+            "expense_amount": 32,
+            "formula": "full",
+            "params": {}
+          },
+          {
+            "deductible_amount": 0,
+            "description": "A city fine for parking in a restricted zone while picking up an order.",
+            "eligible": false,
+            "expense_amount": 75,
+            "formula": "ineligible",
+            "params": {}
+          },
+          {
+            "deductible_amount": 0,
+            "description": "Garage parking at a regular workplace as part of a personal commute.",
+            "eligible": false,
+            "expense_amount": 12,
+            "formula": "ineligible",
+            "params": {}
+          }
+        ],
+        "title": "Rideshare and Delivery Driver Tolls, Parking and Platform Fees",
+        "treatment_flag": "mixed_use_allocation"
+      }
     },
     {
       "id": "r041",
@@ -2880,11 +3159,101 @@
     {
       "id": "r042",
       "item_id": "r042",
-      "title": "Work-Related Dues, Trade Associations and Union Fees",
+      "title": "Professional Dues, Trade Associations and Union Fees",
       "category": "contributor",
-      "built": false,
-      "builder": null,
-      "part": null
+      "built": true,
+      "builder": "~loopfunder-team",
+      "part": {
+        "attested_original": true,
+        "category": "Schedule C Operating",
+        "common_audit_flags": [
+          "Reporting dues from a separate W-2 job as a freelance business expense.",
+          "Deducting a country club membership because you use it for networking.",
+          "Using a generic percentage when the association provided a specific exclusion on its annual notice."
+        ],
+        "documentation_required": [
+          "Membership invoice, payment record and a note on how the group supports the work you do for clients.",
+          "The dues notice showing any nondeductible dollar amount or percentage. Keep the calculation of the balance.",
+          "If you also work for an employer, records showing how you split dues between employee work and your own business."
+        ],
+        "eligibility_summary": "Dues to a professional society, trade association or chamber of commerce may qualify if membership is ordinary and necessary for your business. For guild or union dues, isolate the share tied to self-employment. Remove any amount the organization identifies as nondeductible lobbying or political activity. List the qualifying balance in Part V. Exclude social and athletic club dues even if you meet clients there. The same exclusion applies when a principal purpose of a group is to provide entertainment or access to recreational facilities for members or guests.",
+        "fetch_date": "2026-12-11",
+        "form_reference": "2026 Schedule C (Form 1040) instructions, Part V, lines 48 and 27b. See 26 CFR § 1.274-2, IRS Pub. 463 ch. 2 and Pub. 557 on lobbying and political dues.",
+        "keywords": [
+          "trade association dues",
+          "professional society dues",
+          "professional association dues",
+          "chamber of commerce dues",
+          "bar association dues",
+          "independent contractor guild dues",
+          "freelance guild dues",
+          "self-employed union dues"
+        ],
+        "licence": "CC0-1.0",
+        "occupations": [
+          "all",
+          "freelancer",
+          "consultant",
+          "creator",
+          "developer",
+          "rideshare"
+        ],
+        "policyengine_url": "https://policyengine.org",
+        "rule_id": "r042",
+        "schedule_c_line": "Part V",
+        "source_bytes": 236714,
+        "source_sha256": "29dd5390efdded4c657efc8c49a1a1c5497ef0371c3ded4826716aa11c1d7c34",
+        "source_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol4/pdf/CFR-2025-title26-vol4-sec1-274-2.pdf",
+        "tax_year": 2026,
+        "test_vectors": [
+          {
+            "deductible_amount": 120,
+            "description": "A freelance illustrator pays current-year professional society dues entirely for client work with no excluded charges.",
+            "eligible": true,
+            "expense_amount": 120,
+            "formula": "full",
+            "params": {}
+          },
+          {
+            "deductible_amount": 204,
+            "description": "A trade association identifies 15% of annual dues as nondeductible lobbying. The other 85% qualifies.",
+            "eligible": true,
+            "expense_amount": 240,
+            "formula": "business_use_percent",
+            "params": {
+              "business_use_pct": 85
+            }
+          },
+          {
+            "deductible_amount": 90,
+            "description": "A guild separately bills equal amounts for self-employed and employee work. Only the freelance half qualifies here.",
+            "eligible": true,
+            "expense_amount": 180,
+            "formula": "business_use_percent",
+            "params": {
+              "business_use_pct": 50
+            }
+          },
+          {
+            "deductible_amount": 0,
+            "description": "Union dues relate exclusively to a separate job as a regular employee.",
+            "eligible": false,
+            "expense_amount": 210,
+            "formula": "ineligible",
+            "params": {}
+          },
+          {
+            "deductible_amount": 0,
+            "description": "An athletic club hosts monthly business introductions. The membership dues are still excluded.",
+            "eligible": false,
+            "expense_amount": 420,
+            "formula": "ineligible",
+            "params": {}
+          }
+        ],
+        "title": "Professional Dues, Trade Associations and Union Fees",
+        "treatment_flag": "mixed_use_allocation"
+      }
     },
     {
       "id": "r043",

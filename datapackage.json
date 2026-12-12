@@ -2,7 +2,7 @@
   "profile": "tabular-data-package",
   "name": "tax-writeoff-atlas",
   "title": "Open Freelancer & Schedule C Write-Off Guide",
-  "description": "MACHINE-CHECKED · PENDING CPA REVIEW. Informational deduction reference & receipt organizer citing official IRS publications — not tax advice. Canonical CC0-1.0 IRS-cited Schedule C deduction and credit rules with SHA-256 provenance and deterministic eligibility test vectors.",
+  "description": "MACHINE-CHECKED · PENDING CPA REVIEW. Informational deduction reference & receipt organizer citing official IRS publications — not tax advice. Canonical CC0-1.0 federal and state tax rules with SHA-256 provenance and deterministic eligibility test vectors.",
   "version": "0.1.0",
   "licenses": [
     {
@@ -17,8 +17,8 @@
       "path": "data/all.ndjson",
       "format": "ndjson",
       "mediatype": "application/x-ndjson",
-      "bytes": 75420,
-      "hash": "sha256:7c4d7e6627efeb9b9cf938a7a27a06ad7c025e2f89e31d19059672f4ca522a08"
+      "bytes": 88701,
+      "hash": "sha256:ad2b5b13090cddc6ef052e54d4e71774485366fcb1e93f1c30e5a6c61f0943d2"
     },
     {
       "name": "r001",
@@ -343,6 +343,42 @@
       "mediatype": "application/json",
       "bytes": 2509,
       "hash": "sha256:488be43c36becaab5e1207dbdd6abd74d4661df23a6bfd8fd5e73e2bd6de1c21"
+    },
+    {
+      "name": "r037",
+      "title": "Business Gifts Deduction Limit ($25 Per Recipient)",
+      "path": "data/r037/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 3803,
+      "hash": "sha256:5cb71b933f06199dcbd49ad63c4469c3d4f4f726542c11a023e41e8c35fcd97d"
+    },
+    {
+      "name": "r038",
+      "title": "Domain Renewals, Cloud Hosting and Code Signing for Developers",
+      "path": "data/r038/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 3574,
+      "hash": "sha256:07b4a4ee2cd92052be8399e0e2dbd8eecf8d8f5f75c7762a1e9af62da8613451"
+    },
+    {
+      "name": "r040",
+      "title": "Rideshare and Delivery Driver Tolls, Parking and Platform Fees",
+      "path": "data/r040/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 3990,
+      "hash": "sha256:2a624d55085617726e02bd5f9b5371079f345a6b47b5360d204fe3633f7ec20b"
+    },
+    {
+      "name": "r042",
+      "title": "Professional Dues, Trade Associations and Union Fees",
+      "path": "data/r042/data.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "bytes": 3907,
+      "hash": "sha256:decc8942dbc9c5b329bf81cd55782eae4d3fa8a0e81c41dc6c83f8cff42c8be3"
     }
   ]
 }
