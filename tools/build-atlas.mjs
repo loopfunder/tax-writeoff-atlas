@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Builds derived Open Freelancer & Schedule C Write-Off Guide artifacts from verified data/rNNN/data.json:
- * - thumbs/r001.svg..r036.svg
+ * - thumbs/rNNN.svg for each filled slot
  * - data/all.ndjson
  * - data/index.json (via tools/registry/registry-format.mjs)
  * - datapackage.json (Frictionless Data Package v1)
@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ruleForReview } from './csv-categorizer.mjs';
 import { buildIndexData } from './registry/registry-format.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -37,7 +38,8 @@ function truncateText(str, max) {
 }
 
 const TREATMENT_META = {
-  full_deduction: { label: '100% DEDUCTIBLE', bg: '#e4f3ef', fg: '#0d6e66' },
+  review: { label: 'MANUAL REVIEW', bg: '#fdf3dc', fg: '#754b05' },
+  full_deduction: { label: 'BUSINESS COST', bg: '#e4f3ef', fg: '#0d6e66' },
   fifty_percent_meals: { label: '50% MEALS CAP', bg: '#fde8e2', fg: '#9b2c19' },
   mixed_use_allocation: { label: 'MIXED-USE %', bg: '#fdf3dc', fg: '#8f5b08' },
   capital_or_depreciation: { label: 'CAPITAL / 179', bg: '#ebe9fe', fg: '#4c2c92' },
@@ -46,8 +48,9 @@ const TREATMENT_META = {
   state_rule: { label: 'STATE RULE', bg: '#f1f5f9', fg: '#334155' },
 };
 
-function renderThumbSvg(rule) {
-  const treat = TREATMENT_META[rule.treatment_flag] || TREATMENT_META.full_deduction;
+function renderThumbSvg(rawRule) {
+  const rule = ruleForReview(rawRule);
+  const treat = rule.review_note ? TREATMENT_META.review : TREATMENT_META[rule.treatment_flag] || TREATMENT_META.review;
   let sourceHost = 'irs.gov';
   try {
     sourceHost = new URL(rule.source_url).hostname.replace(/^www\./, '');
@@ -56,7 +59,7 @@ function renderThumbSvg(rule) {
   const rows = [
     ['Schedule C / Form', truncateText(rule.schedule_c_line, 30)],
     ['Official Source', truncateText(sourceHost, 30)],
-    ['Tax Year / Verified', `${rule.tax_year} · ${rule.fetch_date}`],
+    ['Tax Year / Source Date', `${rule.tax_year} · ${rule.fetch_date}`],
     ['Test Vectors', `${(rule.test_vectors || []).length} deterministic checks`],
     ['CSV Keywords', truncateText(kws, 30)],
   ];
@@ -82,10 +85,10 @@ function renderThumbSvg(rule) {
     `  <rect x="330" y="24" width="130" height="36" rx="8" fill="${treat.bg}"/>\n` +
     `  <text x="395" y="47" text-anchor="middle" fill="${treat.fg}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="800">${escapeXml(treat.label)}</text>\n` +
     `  <text x="22" y="28" fill="#8ed6ce" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">${escapeXml(rule.rule_id.toUpperCase())} · ${escapeXml(rule.category.toUpperCase())}</text>\n` +
-    `  <text x="22" y="57" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18.5" font-weight="800">${escapeXml(truncateText(rule.title, 28))}</text>\n` +
+    `  <text x="22" y="57" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800">${escapeXml(truncateText(rule.title, 28))}</text>\n` +
     `  <text x="22" y="78" fill="#c9d9e0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="500">SHA-256 ${escapeXml(rule.source_sha256.slice(0, 16))}… · ${escapeXml(String(rule.source_bytes))} B</text>\n` +
     `  <rect x="20" y="106" width="440" height="196" rx="10" fill="#ffffff" stroke="#dfddd6" stroke-width="1.5"/>\n` +
-    `  <text x="36" y="124" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">IRS-CITED RULE SUMMARY</text>\n` +
+    `  <text x="36" y="124" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">TAX RULE SUMMARY</text>\n` +
     `  <text x="444" y="124" text-anchor="end" fill="#0f6b64" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">CC0-1.0</text>\n` +
     rowsMarkup +
     `  <rect x="20" y="314" width="440" height="32" rx="7" fill="#fdf6e3" stroke="#d9c382" stroke-width="1"/>\n` +
@@ -121,18 +124,18 @@ function buildHtml(rules, openSlots) {
   <title>Open Freelancer &amp; Schedule C Write-Off Guide</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://loopfunder.github.io/tax-writeoff-atlas/" />
-  <meta name="description" content="Explore ${rules.length} IRS-cited Schedule C deduction and credit rules with official SHA-256 provenance, categorize bank CSV expenses 100% locally in your browser, and export a CPA-ready checklist." />
+  <meta name="description" content="Explore ${rules.length} federal and state tax rules with official SHA-256 provenance, categorize bank CSV expenses 100% locally in your browser, and export a CPA-ready checklist." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Loopfunder" />
   <meta property="og:url" content="https://loopfunder.github.io/tax-writeoff-atlas/" />
   <meta property="og:title" content="Open Freelancer & Schedule C Write-Off Guide" />
-  <meta property="og:description" content="${rules.length} IRS-cited freelancer deduction rules with official SHA-256 checksums plus a 100% local in-browser CSV expense categorizer and CPA checklist builder." />
+  <meta property="og:description" content="${rules.length} federal and state rules for freelancers with official SHA-256 checksums plus a 100% local in-browser CSV expense categorizer and CPA checklist builder." />
   <meta property="og:image" content="https://loopfunder.github.io/tax-writeoff-atlas/shots/world.jpg" />
   <meta property="og:image:width" content="1600" />
   <meta property="og:image:height" content="1000" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Open Freelancer & Schedule C Write-Off Guide" />
-  <meta name="twitter:description" content="100% local in-browser Schedule C expense categorizer and IRS-cited deduction guide with CPA checklist export." />
+  <meta name="twitter:description" content="100% local in-browser Schedule C expense categorizer and federal and state tax guide with CPA checklist export." />
   <meta name="twitter:image" content="https://loopfunder.github.io/tax-writeoff-atlas/shots/world.jpg" />
   <style>
     :root {
@@ -416,6 +419,19 @@ function buildHtml(rules, openSlots) {
       text-align: center;
       margin: 12px 0 16px;
     }
+    .share-field {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 6px;
+      font-size: 14px;
+    }
+    #mixed-use-range { width: 108px; flex: none; font-size: 16px; }
+    #mixed-use-range:invalid { border-color: #9b2c19; }
+    #mixed-use-label { font-size: 13px; font-weight: 600; }
+    #share-hint { max-width: 64ch; margin: 0 auto; }
     .dropzone.dragover {
       border-color: var(--accent);
       background: #e4f3f1;
@@ -433,7 +449,7 @@ function buildHtml(rules, openSlots) {
       padding: 11px 13px;
     }
     .kpi-label { font-size: 11.5px; color: var(--ink-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-size: 20px; font-weight: 800; color: #0f2b38; margin-top: 2px; }
+    .kpi-val { overflow-wrap: anywhere; font-size: 20px; font-weight: 800; color: #0f2b38; margin-top: 2px; }
     .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 16px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
     th, td { padding: 9px 10px; border-bottom: 1px solid #efede7; text-align: left; vertical-align: top; }
@@ -537,6 +553,9 @@ function buildHtml(rules, openSlots) {
       main { padding: 14px 14px 40px; }
       .panel { padding: 14px; }
       .rule-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-card { padding: 10px; }
+      .kpi-val { font-size: 18px; }
       .drawer { padding: 16px 14px 32px; }
     }
   </style>
@@ -545,11 +564,11 @@ function buildHtml(rules, openSlots) {
   <header>
     <div class="wrap">
       <div class="hero-top">
-        <div class="eyebrow">Loopfunder Open Tax Atlas · CC0-1.0 · 36 Verified Rules · 24 Open Slots</div>
+        <div class="eyebrow">Loopfunder Open Tax Atlas · CC0-1.0 · ${rules.length} Rules · ${openSlots.length} Open Slots</div>
         <span class="review-pill" id="hero-review-badge">${escapeXml(REVIEW_BADGE)}</span>
       </div>
       <h1>Open Freelancer &amp; Schedule C Write-Off Guide</h1>
-      <p class="subtitle">Explore 36 IRS-cited federal &amp; state deduction rules with SHA-256 official provenance and executable test vectors, then categorize bank CSV statements 100% locally into a CPA-ready checklist.</p>
+      <p class="subtitle">Explore ${rules.length} federal and state tax rules with official sources and worked examples. Prepare a checklist for your tax professional from a CSV file on your device.</p>
       <div class="banner-row">
         <div class="notice-banner">
           <strong>${escapeXml(REVIEW_BADGE)}:</strong> ${escapeXml(DISCLAIMER_LINE)} For full marginal tax-bracket modeling, pair this guide with <a href="https://policyengine.org" target="_blank" rel="noopener noreferrer" style="color:#ffe08a;">PolicyEngine</a>.
@@ -564,9 +583,9 @@ function buildHtml(rules, openSlots) {
   <main>
     <div class="wrap">
       <div class="tabs" role="tablist" aria-label="Guide Views">
-        <button class="tab-btn" role="tab" id="tab-explorer" aria-selected="true" data-view="explorer">Rule Explorer (<span id="count-verified">36</span>)</button>
+        <button class="tab-btn" role="tab" id="tab-explorer" aria-selected="true" data-view="explorer">Rule Explorer (<span id="count-verified">${rules.length}</span>)</button>
         <button class="tab-btn" role="tab" id="tab-categorizer" aria-selected="false" data-view="categorizer">Local CSV Categorizer &amp; CPA Checklist</button>
-        <button class="tab-btn" role="tab" id="tab-open" aria-selected="false" data-view="open">Open Slots (<span id="count-open">24</span>) &amp; Data Exports</button>
+        <button class="tab-btn" role="tab" id="tab-open" aria-selected="false" data-view="open">Open Slots (<span id="count-open">${openSlots.length}</span>) &amp; Data Exports</button>
       </div>
 
       <!-- TAB 1: RULE EXPLORER -->
@@ -597,7 +616,7 @@ function buildHtml(rules, openSlots) {
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
           <div>
             <h2>Local Expense CSV Categorizer &amp; CPA Checklist Builder</h2>
-            <p class="muted" style="margin:0;">Drop a bank or credit card CSV export to map rows against the 36 IRS-cited rules, flag 50% meals and mixed-use items, and export a CPA-ready summary. Nothing leaves your browser.</p>
+            <p class="muted" style="margin:0;">Match transactions to ${rules.length} rules by keyword. Review the receipt, business purpose and tax year before relying on any estimate. Your data stays in this browser.</p>
           </div>
           <span class="review-pill">${escapeXml(REVIEW_BADGE)}</span>
         </div>
@@ -610,21 +629,25 @@ function buildHtml(rules, openSlots) {
             <button type="button" class="btn btn-ghost" id="btn-load-sample">Load Sample Freelancer CSV (19 rows)</button>
             <button type="button" class="btn btn-ghost hidden" id="btn-clear-csv">Clear</button>
           </div>
-          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-size:13px;">
-            <label for="mixed-use-range"><strong>Mixed-Use Default Business %:</strong> <span id="mixed-use-label">70%</span></label>
-            <input id="mixed-use-range" type="range" min="10" max="100" step="5" value="70" style="width:160px;" />
+          <div class="share-field">
+            <label for="mixed-use-range"><strong>Business share (%)</strong></label>
+            <input id="mixed-use-range" class="select-input" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="0–100" aria-describedby="share-hint mixed-use-label" disabled />
+            <span id="mixed-use-label" role="status"></span>
           </div>
+          <p class="muted" id="share-hint">Optional after import. Enter one documented percentage only if it applies to all eligible mixed-use rows. Leave blank to review them individually.</p>
         </div>
 
+        <p id="csv-import-note" class="muted" role="status"></p>
         <div id="csv-results" class="hidden">
-          <div class="kpi-grid" id="csv-kpis"></div>
+          <div class="kpi-grid" id="csv-kpis" aria-live="polite"></div>
+          <p class="muted">Only rows with a numeric estimate count toward the subtotal. Review rows stay in the checklist with a blank estimate in the CSV. A $0.00 estimate is a calculated zero.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
             <button type="button" class="btn" id="btn-download-md">Download CPA Markdown Checklist (.md)</button>
             <button type="button" class="btn btn-ghost" id="btn-download-csv">Download Categorized CSV (.csv)</button>
             <a class="btn btn-ghost" href="https://policyengine.org" target="_blank" rel="noopener noreferrer">Model Tax Brackets on PolicyEngine ↗</a>
           </div>
 
-          <h3 style="margin:0 0 8px;font-size:16px;">Schedule C Line-by-Line Totals</h3>
+          <h3 style="margin:0 0 8px;font-size:16px;">Matched rules and provisional amounts</h3>
           <div class="table-wrap">
             <table>
               <thead>
@@ -680,7 +703,7 @@ function buildHtml(rules, openSlots) {
           <a class="btn btn-sm btn-ghost" href="https://policyengine.org" target="_blank" rel="noopener noreferrer">PolicyEngine Tax Modeling ↗</a>
         </div>
 
-        <h2>Open Contributor Slots (<span id="open-heading-count">24</span> Available: r037–r060)</h2>
+        <h2>Open Contributor Slots (<span id="open-heading-count">${openSlots.length}</span> available)</h2>
         <p class="muted" style="margin-top:0;">Add verified IRS or state-level freelancer deduction rules via the Loopfunder Desk. Start with <a href="https://loopfunder.com/projects/tax-writeoff-atlas/join.txt" target="_blank" rel="noopener noreferrer">join.txt</a> and test locally with <code>node tools/desk-check/local.mjs data/rNNN/data.json</code>.</p>
         <div class="rule-grid" id="open-slots-grid"></div>
       </section>
@@ -726,12 +749,16 @@ function buildHtml(rules, openSlots) {
 
     (function () {
       const DATA = window.__TAX_ATLAS__;
-      const RULES = DATA.rules || [];
+      const RULES = (DATA.rules || []).map(ruleForReview);
       const OPEN_SLOTS = DATA.openSlots || [];
       const TREAT = ${JSON.stringify(TREATMENT_META)};
 
       const state = parseAtlasState(window.location.search);
-      let currentTransactions = null;
+      let statement = null;
+      let pendingRead = null;
+      const importNote = document.getElementById('csv-import-note');
+      const shareField = document.getElementById('mixed-use-range');
+      const shareLabel = document.getElementById('mixed-use-label');
 
       function esc(s) {
         return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -806,14 +833,14 @@ function buildHtml(rules, openSlots) {
       function renderExplorer() {
         const list = filteredRules();
         document.getElementById('explorer-status').textContent =
-          'Showing ' + list.length + ' of ' + RULES.length + ' IRS-cited deduction & credit rules (tax year 2026).';
+          'Showing ' + list.length + ' of ' + RULES.length + ' federal and state rules (tax year 2026).';
         const grid = document.getElementById('rule-grid');
         if (!list.length) {
           grid.innerHTML = '<div class="muted">No rules match your filter. Try clearing the search box or switching occupation preset.</div>';
           return;
         }
         grid.innerHTML = list.map((r) => {
-          const t = TREAT[r.treatment_flag] || TREAT.full_deduction;
+          const t = r.review_note ? TREAT.review : TREAT[r.treatment_flag] || TREAT.review;
           let host = 'irs.gov';
           try { host = new URL(r.source_url).hostname.replace(/^www\\./, ''); } catch {}
           return '<article class="rule-card">' +
@@ -860,14 +887,15 @@ function buildHtml(rules, openSlots) {
         state.id = rule.rule_id;
         syncUrl();
 
-        const t = TREAT[rule.treatment_flag] || TREAT.full_deduction;
+        const t = rule.review_note ? TREAT.review : TREAT[rule.treatment_flag] || TREAT.review;
         document.getElementById('drawer-id').textContent = rule.rule_id.toUpperCase() + ' · ' + rule.schedule_c_line;
         const treatEl = document.getElementById('drawer-treat');
         treatEl.textContent = t.label;
         treatEl.style.background = t.bg;
         treatEl.style.color = t.fg;
         document.getElementById('drawer-title').textContent = rule.title;
-        document.getElementById('drawer-form').textContent = rule.form_reference + ' · Tax Year ' + rule.tax_year;
+        document.getElementById('drawer-form').textContent = rule.form_reference +
+          (rule.form_reference.includes(String(rule.tax_year)) ? '' : ' · Tax Year ' + rule.tax_year);
 
         const shareUrl = window.location.origin + window.location.pathname + '?view=rule&id=' + encodeURIComponent(rule.rule_id);
         const vectorsRows = (rule.test_vectors || []).map((v) => (
@@ -880,6 +908,8 @@ function buildHtml(rules, openSlots) {
         )).join('');
 
         document.getElementById('drawer-body').innerHTML =
+          (rule.review_note ? '<div class="section-label">Before estimating</div><div class="audit-box">' + esc(rule.review_note) + '</div>' : '') +
+          (rule.filing_url ? '<p><a href="' + esc(rule.filing_url) + '" target="_blank" rel="noopener noreferrer">2026 filing reference ↗</a> · The original record retains its submitted form label.</p>' : '') +
           '<div class="section-label">Eligibility Summary</div>' +
           '<p style="margin:0 0 10px;font-size:14px;">' + esc(rule.eligibility_summary) + '</p>' +
 
@@ -889,7 +919,7 @@ function buildHtml(rules, openSlots) {
           '<div class="section-label">Common Audit Flags</div>' +
           '<div class="audit-box"><ul>' + (rule.common_audit_flags || []).map((f) => '<li>' + esc(f) + '</li>').join('') + '</ul></div>' +
 
-          '<div class="section-label">Deterministic Test Vectors</div>' +
+          '<div class="section-label">Worked examples from the submitted record</div>' +
           '<div class="table-wrap"><table style="min-width:420px;"><thead><tr><th>Scenario</th><th>Formula</th><th class="num">Input</th><th class="num">Deductible</th></tr></thead><tbody>' + vectorsRows + '</tbody></table></div>' +
 
           '<div class="section-label">Local CSV Matcher Keywords</div>' +
@@ -939,23 +969,34 @@ function buildHtml(rules, openSlots) {
       function renderCategorizerResults() {
         const box = document.getElementById('csv-results');
         const clearBtn = document.getElementById('btn-clear-csv');
-        if (!currentTransactions || !currentTransactions.length) {
+        if (!statement?.transactions.length) {
           box.classList.add('hidden');
           clearBtn.classList.add('hidden');
+          for (const id of ['csv-kpis', 'csv-summary-body', 'csv-rows-body', 'csv-md-preview']) {
+            document.getElementById(id).replaceChildren();
+          }
+          document.getElementById('btn-download-md').onclick = null;
+          document.getElementById('btn-download-csv').onclick = null;
+          shareField.disabled = true;
+          shareLabel.textContent = '';
           return;
         }
         clearBtn.classList.remove('hidden');
         box.classList.remove('hidden');
-        const mixedPct = Number(document.getElementById('mixed-use-range').value) || 70;
-        const res = categorizeExpenses(currentTransactions, RULES, { mixedUsePct: mixedPct });
+        shareField.disabled = false;
+        const res = categorizeExpenses(statement.transactions, RULES, {
+          mixedUsePct: shareField.value, inputRows: statement.inputRows,
+        });
+        shareLabel.textContent = !shareField.validity.valid ? 'Enter 0 to 100' :
+          res.totals.mixedUsePct === null ? 'Individual review' : res.totals.mixedUsePct + '% scenario';
 
         document.getElementById('csv-kpis').innerHTML = [
-          ['Rows Parsed', String(res.totals.rowCount)],
-          ['Gross Expenses', formatMoney(res.totals.grossTotal)],
-          ['Est. Deductible', formatMoney(res.totals.estimatedDeductibleTotal)],
-          ['50% Meals Flagged', String(res.totals.mealFlagCount)],
-          ['Mixed-Use Flagged', String(res.totals.mixedUseFlagCount)],
-          ['Unmatched (CPA)', String(res.totals.unmatchedCount)],
+          ['Rows parsed', String(res.totals.rowCount)],
+          ['Gross expenses', formatMoney(res.totals.grossTotal)],
+          ['Pending review', String(res.totals.reviewCount)],
+          ['Pending gross', formatMoney(res.totals.reviewGross)],
+          ['Rows estimated', String(res.totals.rowCount - res.totals.reviewCount)],
+          ['Est. subtotal', formatMoney(res.totals.estimatedDeductibleTotal)],
         ].map(([k, v]) => '<div class="kpi-card"><div class="kpi-label">' + esc(k) + '</div><div class="kpi-val">' + esc(v) + '</div></div>').join('');
 
         document.getElementById('csv-summary-body').innerHTML = res.summaryByRule.map((b) => (
@@ -963,7 +1004,7 @@ function buildHtml(rules, openSlots) {
             '<td><button type="button" class="btn btn-ghost btn-sm" data-open-rule="' + esc(b.rule_id) + '">' + esc(b.rule_id.toUpperCase()) + '</button></td>' +
             '<td>' + esc(b.schedule_c_line) + '</td>' +
             '<td><strong>' + esc(b.title) + '</strong></td>' +
-            '<td class="num">' + b.count + '</td>' +
+            '<td class="num">' + b.count + (b.review_count ? '<div class="muted">' + b.review_count + ' pending</div>' : '') + '</td>' +
             '<td class="num">' + formatMoney(b.gross_total) + '</td>' +
             '<td class="num"><strong>' + formatMoney(b.deductible_total) + '</strong></td>' +
             '<td><a href="' + esc(b.source_url) + '" target="_blank" rel="noopener noreferrer">Official Source ↗</a></td>' +
@@ -971,7 +1012,7 @@ function buildHtml(rules, openSlots) {
         )).join('');
 
         document.getElementById('csv-rows-body').innerHTML = res.items.map((it) => {
-          const t = TREAT[it.treatment_flag] || { label: 'MANUAL REVIEW', bg: '#f1f5f9', fg: '#475569' };
+          const t = it.estimated_deductible === null ? TREAT.review : TREAT[it.treatment_flag] || TREAT.review;
           return '<tr>' +
             '<td style="white-space:nowrap;">' + esc(it.date || '-') + '</td>' +
             '<td><strong>' + esc(it.description) + '</strong>' + (it.notes ? '<div class="muted" style="font-size:12px;">' + esc(it.notes) + '</div>' : '') + '</td>' +
@@ -990,8 +1031,31 @@ function buildHtml(rules, openSlots) {
       }
 
       function handleCsvText(text) {
-        currentTransactions = parseCsvText(text);
+        if (pendingRead?.readyState === FileReader.LOADING) pendingRead.abort();
+        pendingRead = null;
+        document.getElementById('csv-file-input').value = '';
+        shareField.value = '';
+        statement = parseStatement(text);
+        const count = statement.transactions.length;
+        importNote.textContent = text === null ? '' : count
+          ? 'Imported ' + count + ' of ' + statement.inputRows + ' rows. Check any skipped credits, zeros or unreadable entries against your statement.'
+          : 'No expense rows found. Check the file for a description, a debit or amount column, valid dollar amounts and balanced quotes.';
         renderCategorizerResults();
+      }
+
+      function readStatement(file) {
+        if (!file) return;
+        handleCsvText(null);
+        document.getElementById('btn-clear-csv').classList.remove('hidden');
+        importNote.textContent = 'Reading the file on this device…';
+        const reader = new FileReader();
+        pendingRead = reader;
+        reader.onload = () => handleCsvText(String(reader.result || ''));
+        reader.onerror = () => {
+          handleCsvText(null);
+          importNote.textContent = 'The browser could not read this file. Choose a local CSV file and try again.';
+        };
+        reader.readAsText(file);
       }
 
       // Wire events
@@ -1043,33 +1107,17 @@ function buildHtml(rules, openSlots) {
       });
 
       document.getElementById('btn-load-sample').addEventListener('click', () => handleCsvText(SAMPLE_FREELANCER_CSV));
-      document.getElementById('btn-clear-csv').addEventListener('click', () => {
-        currentTransactions = null;
-        document.getElementById('csv-file-input').value = '';
-        renderCategorizerResults();
-      });
-      document.getElementById('mixed-use-range').addEventListener('input', (e) => {
-        document.getElementById('mixed-use-label').textContent = e.target.value + '%';
-        if (currentTransactions) renderCategorizerResults();
-      });
-      document.getElementById('csv-file-input').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => handleCsvText(String(reader.result || ''));
-        reader.readAsText(file);
-      });
+      document.getElementById('btn-clear-csv').addEventListener('click', () => handleCsvText(null));
+      shareField.addEventListener('input', renderCategorizerResults);
+      document.getElementById('csv-file-input').addEventListener('change', (e) => readStatement(e.target.files?.[0]));
+
       const dz = document.getElementById('csv-dropzone');
       dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
       dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
       dz.addEventListener('drop', (e) => {
         e.preventDefault();
         dz.classList.remove('dragover');
-        const file = e.dataTransfer?.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => handleCsvText(String(reader.result || ''));
-        reader.readAsText(file);
+        readStatement(e.dataTransfer?.files?.[0]);
       });
 
       // Boot
@@ -1100,7 +1148,7 @@ function buildDataPackage(rules, ndjsonBytes, ndjsonHash) {
     profile: 'tabular-data-package',
     name: 'tax-writeoff-atlas',
     title: 'Open Freelancer & Schedule C Write-Off Guide',
-    description: `${REVIEW_BADGE}. ${DISCLAIMER_LINE} Canonical CC0-1.0 IRS-cited Schedule C deduction and credit rules with SHA-256 provenance and deterministic eligibility test vectors.`,
+    description: `${REVIEW_BADGE}. ${DISCLAIMER_LINE} Canonical CC0-1.0 federal and state tax rules with SHA-256 provenance and deterministic eligibility test vectors.`,
     version: '0.1.0',
     licenses: [
       {
