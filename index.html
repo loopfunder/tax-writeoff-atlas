@@ -441,39 +441,48 @@
       .drawer { padding: 16px 14px 32px; }
     }
   </style>
+  <link rel="stylesheet" href="./src/studio/theme.css">
 </head>
 <body>
+  <nav class="lf-nav" aria-label="Loopfunder">
+  <div class="lf-inner">
+    <a class="lf-brand" href="https://loopfunder.com/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+  <rect width="44" height="44" rx="13" fill="#114a3b"/>
+  <g transform="rotate(-29 22 22)" stroke="#f9f7ef" stroke-width="3.5" stroke-linecap="round">
+    <path d="M22 22c-3-5-5-8-9-8a8 8 0 0 0 0 16c4.5 0 6.3-3.7 9-8s5-8 9-8a8 8 0 0 1 0 16c-2.4 0-4.3-1.1-5.8-3.2"/>
+    <circle cx="31" cy="22" r="2.4" stroke="none" fill="#ffd56b"/>
+  </g>
+</svg>Loopfunder</a>
+    <a class="lf-browse" href="https://loopfunder.com/help-build">All projects</a>
+    <a class="lf-board" href="https://loopfunder.com/help-build/tax-writeoff-atlas">Project board <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+</nav>
   <header>
-    <div class="wrap">
-      <div class="hero-top">
-        <div class="eyebrow">Loopfunder Open Tax Atlas · CC0-1.0 · 40 Rules · 20 Open Slots</div>
-        <span class="review-pill" id="hero-review-badge">MACHINE-CHECKED · PENDING CPA REVIEW</span>
+    <div class="atlas-splash"><div class="wrap"><div class="atlas-intro"><div class="hero-top">
+        <div class="eyebrow">Schedule C · 40 Rules · 20 Open Slots</div>
       </div>
-      <h1>Open Freelancer &amp; Schedule C Write-Off Guide</h1>
+      <h1>Freelancer tax guide</h1>
       <p class="subtitle">Explore 40 federal and state tax rules with official sources and worked examples. Prepare a checklist for your tax professional from a CSV file on your device.</p>
-      <div class="banner-row">
-        <div class="notice-banner">
-          <strong>MACHINE-CHECKED · PENDING CPA REVIEW:</strong> Informational deduction reference &amp; receipt organizer citing official IRS publications — not tax advice. For full marginal tax-bracket modeling, pair this guide with <a href="https://policyengine.org" target="_blank" rel="noopener noreferrer" style="color:#ffe08a;">PolicyEngine</a>.
+      <span class="review-pill" id="hero-review-badge">MACHINE-CHECKED · PENDING CPA REVIEW</span></div></div></div>
+    <div class="wrap"><div class="banner-row">
+        <div class="notice-banner">Informational deduction reference &amp; receipt organizer citing official IRS publications — not tax advice. For tax brackets, see <a href="https://policyengine.org" target="_blank" rel="noopener noreferrer">PolicyEngine</a>.
         </div>
-        <div class="privacy-banner">
-          <strong>Zero Financial Data Upload:</strong> CSV parsing, keyword rule matching, 50% meal flagging, and CPA checklist exports execute 100% client-side in your browser memory.
-        </div>
-      </div>
-    </div>
+        <div class="privacy-banner"><strong>Private by design.</strong> Your CSV and checklist stay in your browser.</div>
+      </div></div>
   </header>
 
   <main>
     <div class="wrap">
       <div class="tabs" role="tablist" aria-label="Guide Views">
-        <button class="tab-btn" role="tab" id="tab-explorer" aria-selected="true" data-view="explorer">Rule Explorer (<span id="count-verified">40</span>)</button>
-        <button class="tab-btn" role="tab" id="tab-categorizer" aria-selected="false" data-view="categorizer">Local CSV Categorizer &amp; CPA Checklist</button>
-        <button class="tab-btn" role="tab" id="tab-open" aria-selected="false" data-view="open">Open Slots (<span id="count-open">20</span>) &amp; Data Exports</button>
+        <button class="tab-btn" role="tab" id="tab-explorer" aria-selected="true" data-view="explorer">Rules (<span id="count-verified">40</span>)</button>
+        <button class="tab-btn" role="tab" id="tab-categorizer" aria-selected="false" data-view="categorizer">CSV &amp; CPA checklist</button>
+        <button class="tab-btn" role="tab" id="tab-open" aria-selected="false" data-view="open">Open slots (<span id="count-open">20</span>) &amp; exports</button>
       </div>
 
       <!-- TAB 1: RULE EXPLORER -->
       <section id="panel-explorer" class="panel">
         <div class="controls-row">
-          <input id="search-input" class="search-input" type="search" placeholder="Search rules, Schedule C lines, forms, or merchants (e.g. GitHub, meals, 8829, 179)..." aria-label="Search deduction rules" />
+          <input id="search-input" class="search-input" type="search" placeholder="Search by expense, form or merchant" aria-label="Search deduction rules" />
           <select id="category-select" class="select-input" aria-label="Filter by category">
             <option value="all">All Categories</option>
           </select>
@@ -497,7 +506,7 @@
       <section id="panel-categorizer" class="panel hidden">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
           <div>
-            <h2>Local Expense CSV Categorizer &amp; CPA Checklist Builder</h2>
+            <h2>Organize expenses for your CPA</h2>
             <p class="muted" style="margin:0;">Match transactions to 40 rules by keyword. Review the receipt, business purpose and tax year before relying on any estimate. Your data stays in this browser.</p>
           </div>
           <span class="review-pill">MACHINE-CHECKED · PENDING CPA REVIEW</span>
