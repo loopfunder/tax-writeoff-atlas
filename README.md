@@ -27,9 +27,20 @@ node tools/gauntlet-rubric.mjs "data/$item/data.json"
 npm test
 ```
 
-Review eligibility and form lines against the official source for the stated tax year. The checker evaluates the example arithmetic. The CSV tool estimates amounts from keywords and broad treatment flags, so a matched row still needs individual review.
+Review eligibility and form lines against the official source for the stated tax year. The checker evaluates the example arithmetic. A keyword match still needs individual review.
 
 Submit only the assigned JSON file. For a local preview, run `npm run build` in a disposable checkout. It rewrites generated files.
+
+## Read a 2026 expense worksheet
+
+Import a CSV with a merchant or description and a debit or amount column. Include the posting date and a business purpose when available. A named debit column takes priority. For a single amount column, negative charges imply positive inflows. A positive-only export is treated as a card statement. Check the imported count against the original and remove any remaining deposits. The browser processes the file locally.
+
+- **Review** leaves the CSV estimate blank and excludes the charge from the subtotal. The worksheet shows both the number and gross value of pending rows. A calculated **$0.00** stays zero.
+- **Business share** starts blank for every import. Enter 0–100% only when the same documented share applies to each eligible mixed-use expense. Otherwise review those receipts separately.
+- **Ordinary costs** assume current, wholly business use. A supported business meal example uses the usual 50% limit. Check who attended, the purpose, the receipt and exceptions in the [2026 Schedule C instructions](https://www.irs.gov/instructions/i1040sc). Vehicle charges, elections, adjustments and annual limits require additional records.
+- **Gifts** generally share one [$25 limit per recipient per tax year](https://uscode.house.gov/us/usc/119-120/t26/s274/). Two gifts of $18 and $20 to one client can use up the limit together. Verify prior and indirect gifts, [exclusions and incidental charges](https://www.irs.gov/publications/p463) before assigning any amount.
+
+For the viewer and worksheet, qualifying business gifts and expenses under an elected de minimis safe harbor use [2026 Schedule C, Part V, lines 48 and 27b](https://www.irs.gov/pub/irs-pdf/f1040sc.pdf). Qualified business income uses [2026 Form 1040, line 13b](https://www.irs.gov/pub/irs-pdf/f1040.pdf). The original submitted JSON and its source digest remain available separately. Check the year on any IRS link when preparing a return.
 
 ## Licences
 

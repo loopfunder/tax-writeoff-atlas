@@ -25,7 +25,19 @@ export const SAMPLE_FREELANCER_CSV = [
   '2026-11-02,UNKNOWN CORNER STORE,-42.15,Needs manual review',
 ].join('\n') + '\n';
 
+function statementAmount(cell) {
+  const text = String(cell || '').trim().replace(/^\((.*)\)$/, '-$1');
+  // USD with optional thousands separators, sign, decimal cents and dollar sign.
+  if (!/^(?:[+-]?\$?|\$[+-])(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?|\.\d{1,2})$/.test(text)) return NaN;
+  const value = Number(text.replace(/[$,]/g, ''));
+  return Number.isSafeInteger(Math.round(value * 100)) ? value : NaN;
+}
+
 export function parseCsvText(csvText) {
+  return parseStatement(csvText).transactions;
+}
+
+export function parseStatement(csvText) {
   const text = String(csvText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
   const rows = [];
   let row = [];
@@ -63,19 +75,28 @@ export function parseCsvText(csvText) {
     row.push(field.trim());
     if (row.some((cell) => cell !== '')) rows.push(row);
   }
-  if (rows.length < 2) return [];
+  const inputRows = Math.max(0, rows.length - 1);
+  const transactions = [];
+  const statement = { inputRows, transactions };
+  if (inQuotes || rows.length < 2) return statement;
 
   const headers = rows[0].map((h) => h.toLowerCase().replace(/[^a-z0-9]+/g, '_'));
   const findCol = (patterns) => headers.findIndex((h) => patterns.some((p) => h.includes(p)));
 
-  const dateCol = findCol(['date', 'posted', 'trans']);
+  const dateCol = findCol(['date', 'posted']);
   const descCol = findCol(['description', 'merchant', 'payee', 'vendor', 'name', 'memo']);
-  const amountCol = findCol(['amount', 'total', 'usd', 'value']);
-  const debitCol = findCol(['debit', 'charge', 'withdrawal', 'outflow']);
-  const creditCol = findCol(['credit', 'deposit', 'inflow']);
+  const directionCol = headers.findIndex((h) => /^(?:transaction_type|type|direction|debit_credit|credit_debit|dr_cr|cr_dr)$/.test(h));
+  const debitCol = headers.findIndex((h) => /^(?:amount_)?(?:debit|charge|withdrawal|outflow)s?(?:_amount)?(?:_usd)?$/.test(h));
+  const creditCol = headers.findIndex((h) => /^(?:amount_)?(?:credit|deposit|inflow)s?(?:_amount)?(?:_usd)?$/.test(h));
   const notesCol = findCol(['note', 'category', 'memo']);
+  // A named debit column takes precedence over a generic amount. Never use
+  // "Credit Amount" as the amount column, even if it appears before debits.
+  const amountCol = debitCol >= 0 ? debitCol : headers.findIndex((h, i) =>
+    i !== creditCol && ['amount', 'total', 'usd', 'value'].some((p) => h.includes(p)));
+  if (amountCol < 0) return statement;
+  const amounts = rows.map((r) => statementAmount(r[amountCol]));
+  const hasNegatives = debitCol < 0 && amounts.some((value) => value < 0);
 
-  const parsed = [];
   for (let i = 1; i < rows.length; i += 1) {
     const cells = rows[i];
     const date = dateCol >= 0 ? (cells[dateCol] || '') : '';
@@ -83,25 +104,12 @@ export function parseCsvText(csvText) {
     const notes = notesCol >= 0 && notesCol !== descCol ? (cells[notesCol] || '') : '';
     if (!description) continue;
 
-    let amount = NaN;
-    if (amountCol >= 0 && cells[amountCol]) {
-      const cleaned = cells[amountCol].replace(/[$,\s]/g, '').replace(/^\((.*)\)$/, '-$1');
-      amount = Number.parseFloat(cleaned);
-      // Skip positive inflows if the statement uses negative expenses and positive credits
-      if (Number.isFinite(amount)) {
-        const hasNegatives = rows.slice(1).some((r) => String(r[amountCol] || '').includes('-') || String(r[amountCol] || '').includes('('));
-        if (hasNegatives && amount > 0) continue;
-        amount = Math.abs(amount);
-      }
-    } else if (debitCol >= 0 && cells[debitCol]) {
-      const cleaned = cells[debitCol].replace(/[$,\s]/g, '');
-      amount = Math.abs(Number.parseFloat(cleaned));
-    } else if (creditCol >= 0 && cells[creditCol]) {
-      continue;
-    }
-
-    if (!Number.isFinite(amount) || amount <= 0) continue;
-    parsed.push({
+    if (directionCol >= 0 && /^(?:credit|cr|refund|deposit|inflow)$/i.test(cells[directionCol])) continue;
+    const value = amounts[i];
+    if (!Number.isFinite(value) || value === 0 || (hasNegatives && value > 0)) continue;
+    if (creditCol >= 0 && statementAmount(cells[creditCol]) > 0) continue;
+    const amount = Math.abs(value);
+    transactions.push({
       rowNumber: i + 1,
       date,
       description,
@@ -109,7 +117,7 @@ export function parseCsvText(csvText) {
       amount: Math.round(amount * 100) / 100,
     });
   }
-  return parsed;
+  return statement;
 }
 
 export function matchExpenseToRule(tx, rules) {
@@ -131,126 +139,194 @@ export function matchExpenseToRule(tx, rules) {
   return best;
 }
 
-export function categorizeExpenses(transactions, rules, { mixedUsePct = 70 } = {}) {
-  const clampedMixed = Math.max(0, Math.min(100, Number(mixedUsePct) || 70));
+// Keep the credited source records unchanged. These are display and worksheet
+// references for the 2026 forms, which can differ from a record's original labels.
+const SCHEDULE_C_2026 = 'https://www.irs.gov/instructions/i1040sc';
+const FILING_REFERENCES = {
+  r008: {
+    schedule_c_line: 'Part V, lines 48 and 27b',
+    form_reference: '2026 Schedule C, Part V, lines 48 and 27b. De minimis safe harbor for tangible property.',
+    filing_url: SCHEDULE_C_2026,
+  },
+  r032: {
+    schedule_c_line: 'Form 1040, line 13b',
+    form_reference: '2026 Form 1040, line 13b. Use Form 8995 or 8995-A.',
+    filing_url: 'https://www.irs.gov/pub/irs-pdf/f1040.pdf',
+    eligibility_summary: 'The qualified business income deduction depends on annual business income, taxable income and other limits. Use the applicable 2026 worksheet and Form 8995 or 8995-A. A bank transaction cannot determine the deduction.',
+  },
+  r037: {
+    schedule_c_line: 'Part V, lines 48 and 27b',
+    form_reference: '2026 Schedule C, Part V, lines 48 and 27b. See IRS Pub. 463, chapter 3 and IRC section 274(b).',
+    filing_url: SCHEDULE_C_2026,
+  },
+};
+
+const REVIEW_BY_RULE = {
+  r002: 'Check the trip log for business miles and qualifying parking or tolls. Exclude commuting and traffic fines.',
+  r003: 'Confirm the actual expense method and business miles. Check for overlap with standard mileage.',
+  r008: 'Check the annual election, book treatment and itemized invoice. The de minimis limit is $2,500 per item or invoice without an applicable financial statement, or $5,000 with one.',
+  r010: 'Separate principal from interest. Confirm business use of the proceeds and any interest limits.',
+  r021: 'Identify the start of business, total startup costs and any amounts to amortize.',
+  r024: 'Check the accounting method, income previously recognized and evidence of worthlessness.',
+  r025: 'Check qualifying space, dates and income limits. Use the simplified home office worksheet.',
+  r026: 'Check eligibility and the actual expense method on Form 8829. Avoid duplicating a simplified home office claim.',
+  r037: 'The general limit is $25 per recipient per tax year. Check direct and indirect gifts together, prior gifts, exclusions and incidental costs.',
+  r040: 'Match charges to business trips and gross fares. Exclude commuting and traffic fines. Check whether fees already reduced a payout.',
+  r042: 'Check the dues notice, business purpose and any nondeductible lobbying, employee or social club share.',
+};
+
+const REVIEW_BY_TREATMENT = {
+  capital_or_depreciation: 'Review business use, purchase date, placed-in-service date, basis and any election or depreciation calculation.',
+  above_the_line: 'Use the annual Schedule 1 calculation and applicable limits. A payment alone does not establish the adjustment.',
+  qbi_deduction: 'Use the annual QBI calculation on Form 8995 or 8995-A. Keep this separate from Schedule C expenses.',
+  state_rule: 'Check the applicable state return, tax year and thresholds separately from federal expenses.',
+};
+
+export function ruleForReview(rule) {
+  if (rule.tax_year !== 2026) return { ...rule, review_note: 'Check the instructions for the applicable tax year.' };
+  const review = REVIEW_BY_RULE[rule.rule_id] || REVIEW_BY_TREATMENT[rule.treatment_flag] || null;
+  return { ...rule, ...FILING_REFERENCES[rule.rule_id], review_note: review };
+}
+
+function estimateCharge(tx, rule, share) {
+  const hold = (note) => ({ amount: null, note });
+  const text = (tx.description || '') + ' ' + (tx.notes || '');
+  const date = String(tx.date || '').trim();
+  const shortYear = date.match(/^\d{1,2}[/-]\d{1,2}[/-](\d{2})$/)?.[1];
+  const year = shortYear ? '20' + shortYear : date.match(/\b(?:19|20)\d{2}\b/)?.[0];
+  if (year && Number(year) !== rule.tax_year) {
+    return hold('Check the transaction year against the rule year before applying this reference.');
+  }
+  if (/\b(?:parking|traffic|speeding)\s+(?:ticket|fine|citation|violation)s?\b|\b(?:penalty|penalties)\b/i.test(text)) {
+    return hold('Check the receipt. Traffic fines are excluded. A business parking fee requires separate trip evidence.');
+  }
+  if (/\bgifts?\b/i.test(text)) return hold(REVIEW_BY_RULE.r037);
+  if (rule.review_note) return hold(rule.review_note);
+  if (/\b(?:personal|commuting|commute|reimbursed|refunded|refund|non[- ]?business)\b/i.test(text)) {
+    return hold('Check the business purpose and any personal, reimbursed or refunded amount.');
+  }
+  const cents = Math.round(tx.amount * 100);
+  if (rule.treatment_flag === 'mixed_use_allocation') {
+    if (share === null) return hold('Enter a documented business share from 0 to 100% or allocate this expense individually.');
+    return { amount: Math.round(cents * share / 100) / 100, note: 'Illustration at ' + share + '% business use. Confirm this receipt supports that share.' };
+  }
+  if (rule.treatment_flag === 'fifty_percent_meals') {
+    if (!/\b(?:client|prospect|customer|business contact|business travel)\b/i.test(text) ||
+        /\b(?:cafeteria|employee meals?|employer convenience|entertainment)\b/i.test(text)) {
+      return hold('Check meal eligibility, business purpose, attendees and any exceptions before applying a percentage.');
+    }
+    return { amount: Math.round(cents / 2) / 100, note: '50% MEAL CAP for most eligible business meals. Check attendees, presence, purpose and exceptions.' };
+  }
+  if (rule.treatment_flag === 'full_deduction') {
+    return { amount: tx.amount, note: 'Assumes a current, wholly business expense. Verify eligibility, timing and the itemized receipt.' };
+  }
+  return hold('Check the applicable rule before assigning an amount.');
+}
+
+export function categorizeExpenses(transactions, rules, { mixedUsePct, inputRows = transactions.length } = {}) {
+  const share = typeof mixedUsePct === 'number' || (typeof mixedUsePct === 'string' && mixedUsePct.trim())
+    ? Number(mixedUsePct) : NaN;
+  const documentedShare = Number.isFinite(share) && share >= 0 && share <= 100 ? share : null;
   const items = [];
   const byRule = new Map();
-  let totalGross = 0;
-  let totalEstimatedDeductible = 0;
+  let grossCents = 0;
+  let estimatedCents = 0;
+  let reviewCents = 0;
+  let reviewCount = 0;
   let mealFlagCount = 0;
   let mixedUseFlagCount = 0;
   let capitalFlagCount = 0;
   let unmatchedCount = 0;
 
   for (const tx of transactions) {
-    totalGross += tx.amount;
+    const gross = Math.round(tx.amount * 100);
+    grossCents += gross;
     const hit = matchExpenseToRule(tx, rules);
-    if (!hit) {
+    const rule = hit ? ruleForReview(hit.rule) : null;
+    const { amount, note } = rule
+      ? estimateCharge(tx, rule, documentedShare)
+      : { amount: null, note: 'Check the business purpose and receipt. No matching keyword was found.' };
+    if (amount === null) {
+      reviewCount += 1;
+      reviewCents += gross;
+    } else {
+      estimatedCents += Math.round(amount * 100);
+    }
+    items.push({
+      ...tx,
+      matched: Boolean(rule),
+      rule_id: rule?.rule_id || null,
+      rule_title: rule?.title || 'Unmatched — Manual CPA Review',
+      schedule_c_line: rule?.schedule_c_line || 'Review Required',
+      form_reference: rule?.form_reference || null,
+      filing_url: rule?.filing_url || null,
+      treatment_flag: rule?.treatment_flag || 'unmatched',
+      matched_keyword: hit?.matchedKeyword || null,
+      estimated_deductible: amount,
+      flag_note: note,
+      source_url: rule?.source_url || null,
+      source_sha256: rule?.source_sha256 || null,
+    });
+
+    if (!rule) {
       unmatchedCount += 1;
-      items.push({
-        ...tx,
-        matched: false,
-        rule_id: null,
-        rule_title: 'Unmatched — Manual CPA Review',
-        schedule_c_line: 'Review Required',
-        treatment_flag: 'unmatched',
-        matched_keyword: null,
-        estimated_deductible: 0,
-        flag_note: 'No automatic keyword match; verify business purpose and receipt with your CPA.',
-        source_url: null,
-      });
       continue;
     }
-
-    const { rule, matchedKeyword } = hit;
-    let estimated = tx.amount;
-    let flagNote = '100% ordinary & necessary business deduction (retain itemized receipt).';
-
-    if (rule.treatment_flag === 'fifty_percent_meals') {
-      estimated = tx.amount * 0.5;
-      mealFlagCount += 1;
-      flagNote = '50% MEAL CAP (Line 24b): Only 50% deductible; record attendees and business topic.';
-    } else if (rule.treatment_flag === 'mixed_use_allocation') {
-      estimated = tx.amount * (clampedMixed / 100);
-      mixedUseFlagCount += 1;
-      flagNote = `MIXED-USE ALLOCATION (${clampedMixed}%): Multiply by documented business-use percentage.`;
-    } else if (rule.treatment_flag === 'capital_or_depreciation') {
-      capitalFlagCount += 1;
-      flagNote = tx.amount <= 2500
-        ? 'CAPITAL / DE MINIMIS: <= $2,500 may qualify for De Minimis Safe Harbor election, or Section 179 / Bonus Depreciation.'
-        : 'CAPITAL ASSET (> $2,500): Review Section 179 (Form 4562) or Bonus Depreciation with your CPA.';
-    } else if (rule.treatment_flag === 'above_the_line') {
-      flagNote = 'ABOVE-THE-LINE ADJUSTMENT: Reported on Form 1040 Schedule 1, not Schedule C operating expenses.';
-    } else if (rule.treatment_flag === 'qbi_deduction') {
-      flagNote = 'QBI DEDUCTION (Form 8995): Calculated on net qualified business income after Schedule 1 adjustments.';
-    } else if (rule.treatment_flag === 'state_rule') {
-      flagNote = 'STATE CONFORMITY CHECK: Verify state-specific rules and conformity adjustments.';
-    }
-
-    estimated = Math.round(estimated * 100) / 100;
-    totalEstimatedDeductible += estimated;
-
-    const enriched = {
-      ...tx,
-      matched: true,
-      rule_id: rule.rule_id,
-      rule_title: rule.title,
-      schedule_c_line: rule.schedule_c_line,
-      form_reference: rule.form_reference,
-      treatment_flag: rule.treatment_flag,
-      matched_keyword: matchedKeyword,
-      estimated_deductible: estimated,
-      flag_note: flagNote,
-      source_url: rule.source_url,
-      source_sha256: rule.source_sha256,
-    };
-    items.push(enriched);
-
+    if (rule.treatment_flag === 'fifty_percent_meals') mealFlagCount += 1;
+    if (rule.treatment_flag === 'mixed_use_allocation') mixedUseFlagCount += 1;
+    if (rule.treatment_flag === 'capital_or_depreciation') capitalFlagCount += 1;
     if (!byRule.has(rule.rule_id)) {
       byRule.set(rule.rule_id, {
         rule_id: rule.rule_id,
         title: rule.title,
         schedule_c_line: rule.schedule_c_line,
         form_reference: rule.form_reference,
+        filing_url: rule.filing_url || null,
         treatment_flag: rule.treatment_flag,
         source_url: rule.source_url,
         source_sha256: rule.source_sha256,
         documentation_required: rule.documentation_required || [],
         count: 0,
+        review_count: 0,
         gross_total: 0,
-        deductible_total: 0,
+        deductible_total: null,
       });
     }
     const bucket = byRule.get(rule.rule_id);
     bucket.count += 1;
-    bucket.gross_total = Math.round((bucket.gross_total + tx.amount) * 100) / 100;
-    bucket.deductible_total = Math.round((bucket.deductible_total + estimated) * 100) / 100;
+    bucket.gross_total = (Math.round(bucket.gross_total * 100) + gross) / 100;
+    if (amount === null) bucket.review_count += 1;
+    else bucket.deductible_total = (Math.round((bucket.deductible_total ?? 0) * 100) + Math.round(amount * 100)) / 100;
   }
 
   const summaryByRule = [...byRule.values()].sort((a, b) => a.rule_id.localeCompare(b.rule_id));
-
   return {
     items,
     summaryByRule,
     totals: {
+      inputRows,
       rowCount: items.length,
       matchedCount: items.length - unmatchedCount,
       unmatchedCount,
+      reviewCount,
+      reviewGross: reviewCents / 100,
       mealFlagCount,
       mixedUseFlagCount,
       capitalFlagCount,
-      mixedUsePct: clampedMixed,
-      grossTotal: Math.round(totalGross * 100) / 100,
-      estimatedDeductibleTotal: Math.round(totalEstimatedDeductible * 100) / 100,
+      mixedUsePct: documentedShare,
+      grossTotal: grossCents / 100,
+      estimatedDeductibleTotal: reviewCount === items.length ? null : estimatedCents / 100,
     },
   };
 }
 
 export function formatMoney(n) {
+  if (n === null) return 'Review';
   return `$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 export function buildCpaMarkdownChecklist(result) {
+  const shareLabel = result.totals.mixedUsePct === null ? 'share unset' : result.totals.mixedUsePct + '% scenario';
   const lines = [
     '# Schedule C Expense & Deduction CPA Checklist',
     '',
@@ -260,21 +336,25 @@ export function buildCpaMarkdownChecklist(result) {
     '',
     '## Summary Totals',
     '',
+    '- Imported ' + result.totals.rowCount + ' of ' + result.totals.inputRows + ' statement rows. Reconcile any excluded credits, zero amounts and unreadable rows with the original.',
+    '- Excluded from estimates pending review — ' + result.totals.reviewCount + ' rows totaling ' + formatMoney(result.totals.reviewGross) + '.',
+    '- A review row has no estimate. A zero is a calculated amount.',
+    '',
     `- **Transactions reviewed:** ${result.totals.rowCount} (${result.totals.matchedCount} matched, ${result.totals.unmatchedCount} unmatched for manual review)`,
     `- **Total gross expenses parsed:** ${formatMoney(result.totals.grossTotal)}`,
     `- **Estimated deductible total (pre-CPA review):** ${formatMoney(result.totals.estimatedDeductibleTotal)}`,
-    `- **Flagged items:** ${result.totals.mealFlagCount} fifty-percent meals · ${result.totals.mixedUseFlagCount} mixed-use (${result.totals.mixedUsePct}% default) · ${result.totals.capitalFlagCount} capital/equipment`,
+    `- **Flagged items:** ${result.totals.mealFlagCount} fifty-percent meals · ${result.totals.mixedUseFlagCount} mixed-use (${shareLabel}) · ${result.totals.capitalFlagCount} capital/equipment`,
     '- **Full tax-bracket modeling:** [PolicyEngine](https://policyengine.org)',
     '',
-    '## Schedule C Line-by-Line Breakdown & Official IRS Citations',
+    '## Matched rules and official references',
     '',
-    '| Rule | Schedule C Line | Category / Rule | Rows | Gross | Est. Deductible | Official Source |',
-    '| --- | --- | --- | ---: | ---: | ---: | --- |',
+    '| Rule | Schedule C Line | Category / Rule | Rows | Review | Gross | Est. Deductible | Official Source |',
+    '| --- | --- | --- | ---: | ---: | ---: | ---: | --- |',
   ];
 
   for (const b of result.summaryByRule) {
     lines.push(
-      `| ${b.rule_id} | ${b.schedule_c_line} | ${b.title} | ${b.count} | ${formatMoney(b.gross_total)} | ${formatMoney(b.deductible_total)} | [Official Source](${b.source_url}) |`,
+      `| ${b.rule_id} | ${b.schedule_c_line} | ${b.title} | ${b.count} | ${b.review_count} | ${formatMoney(b.gross_total)} | ${formatMoney(b.deductible_total)} | [Official Source](${b.source_url}) |`,
     );
   }
 
@@ -282,13 +362,14 @@ export function buildCpaMarkdownChecklist(result) {
   for (const b of result.summaryByRule) {
     lines.push(`### ${b.rule_id.toUpperCase()} — ${b.title} (${b.schedule_c_line})`);
     lines.push(`- **Official reference:** ${b.form_reference} — ${b.source_url} (SHA-256: \`${String(b.source_sha256 || '').slice(0, 16)}...\`)`);
+    if (b.filing_url) lines.push('- [2026 filing reference](' + b.filing_url + ')');
     for (const doc of b.documentation_required) {
       lines.push(`- [ ] ${doc}`);
     }
     lines.push('');
   }
 
-  const flagged = result.items.filter((i) => !i.matched || i.treatment_flag === 'fifty_percent_meals' || i.treatment_flag === 'mixed_use_allocation' || i.treatment_flag === 'capital_or_depreciation');
+  const flagged = result.items.filter((i) => i.estimated_deductible === null || i.treatment_flag === 'fifty_percent_meals' || i.treatment_flag === 'mixed_use_allocation' || i.treatment_flag === 'capital_or_depreciation');
   if (flagged.length) {
     lines.push('## Flagged Transactions for CPA Review', '');
     lines.push('| Date | Description | Gross | Est. Deductible | Line | Flag Note |');
@@ -322,6 +403,8 @@ export function buildCpaCsvExport(result) {
     'treatment_flag',
     'flag_note',
     'source_url',
+    'filing_url',
+    'estimate_status',
   ];
   const rows = [header.join(',')];
   for (const it of result.items) {
@@ -331,13 +414,15 @@ export function buildCpaCsvExport(result) {
       it.description,
       it.notes,
       it.amount.toFixed(2),
-      it.estimated_deductible.toFixed(2),
+      it.estimated_deductible === null ? '' : it.estimated_deductible.toFixed(2),
       it.rule_id || 'UNMATCHED',
       it.schedule_c_line,
       it.rule_title,
       it.treatment_flag,
       it.flag_note,
       it.source_url || '',
+      it.filing_url || '',
+      it.estimated_deductible === null ? 'review' : 'estimate',
     ].map(csvEscape).join(','));
   }
   return rows.join('\n') + '\n';
