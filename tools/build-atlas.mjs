@@ -85,7 +85,7 @@ function renderThumbSvg(rawRule) {
     `  <rect x="330" y="24" width="130" height="36" rx="8" fill="${treat.bg}"/>\n` +
     `  <text x="395" y="47" text-anchor="middle" fill="${treat.fg}" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="11" font-weight="800">${escapeXml(treat.label)}</text>\n` +
     `  <text x="22" y="28" fill="#8ed6ce" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">${escapeXml(rule.rule_id.toUpperCase())} · ${escapeXml(rule.category.toUpperCase())}</text>\n` +
-    `  <text x="22" y="57" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="18.5" font-weight="800">${escapeXml(truncateText(rule.title, 28))}</text>\n` +
+    `  <text x="22" y="57" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="16" font-weight="800">${escapeXml(truncateText(rule.title, 28))}</text>\n` +
     `  <text x="22" y="78" fill="#c9d9e0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10.5" font-weight="500">SHA-256 ${escapeXml(rule.source_sha256.slice(0, 16))}… · ${escapeXml(String(rule.source_bytes))} B</text>\n` +
     `  <rect x="20" y="106" width="440" height="196" rx="10" fill="#ffffff" stroke="#dfddd6" stroke-width="1.5"/>\n` +
     `  <text x="36" y="124" fill="#6b7280" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5">TAX RULE SUMMARY</text>\n` +
