@@ -1,0 +1,97 @@
+{
+  "attested_original": true,
+  "category": "Occupation-Specific",
+  "common_audit_flags": [
+    "Deducting the full price of a camera that also records family trips, or estimating the business share after the year ends without a usage record.",
+    "Claiming section 179 or the special allowance on listed gear used exactly 50% or less for business. If the share falls that low in a later year, earlier excess depreciation goes back into income on line 6.",
+    "Counting one purchase twice, for example a light deducted under the safe harbor in Part V and also depreciated on line 13.",
+    "Using the original price of a personal camera that later becomes business gear. The depreciable basis is the smaller of its adjusted basis or its market value on the date of the change.",
+    "Writing off home furniture or decor as a prop because it is visible in a video."
+  ],
+  "documentation_required": [
+    "Itemized invoices showing each camera, lens, light or prop, its price, and the date it was ready for use in the business.",
+    "A log made at or near the time of use with date, project, business hours and total hours for gear that also has personal use.",
+    "For the safe harbor, the election statement for the year and books that expense the item. For line 13, a depreciation schedule and Form 4562 when required.",
+    "A prop and consumables list tied to each shoot, noting what was used up, what was kept for later shoots and what went home."
+  ],
+  "eligibility_summary": "Sort creator purchases by how long they last and who uses them. Cameras, lenses, lights and reusable props that outlast the year are normally capital costs recovered on line 13 through depreciation, the special allowance or a section 179 election. If you elect the de minimis safe harbor and expense the item in your books, up to $2,500 per item or invoice ($5,000 with an applicable financial statement) goes in Part V instead. Consumables such as backdrop paper go on line 22 as you use them. Photo, video and audio gear is listed property unless it is used exclusively in your business or at your regular business establishment. A home studio meets the establishment test only if the space qualifies for the home office deduction. Divide mixed use by hours of actual use. Listed gear must be used more than 50% for business to get section 179 or the special allowance. At 50% or less, depreciate only the business share, using the straight-line method over the ADS recovery period. Rented gear and studio rent follow the line 20 rules.",
+  "fetch_date": "2026-12-25",
+  "form_reference": "2026 Instructions for Schedule C (Form 1040), lines 6, 13 and 22, and Part V, line 48 (de minimis safe harbor). See Form 4562 Part V and IRS Pub. 946 (2025 edition), chs. 1, 2, 3 and 5, for basis, the business-use test, allocation by time and records.",
+  "keywords": [
+    "mirrorless camera",
+    "cinema camera",
+    "camera lens",
+    "cinema lens",
+    "camera gimbal",
+    "studio lighting kit",
+    "video lighting kit",
+    "studio strobe",
+    "led video light",
+    "softbox",
+    "ring light",
+    "photo backdrop",
+    "backdrop paper",
+    "seamless paper",
+    "studio props",
+    "photo props",
+    "video props"
+  ],
+  "licence": "CC0-1.0",
+  "occupations": [
+    "creator",
+    "freelancer"
+  ],
+  "policyengine_url": "https://policyengine.org",
+  "rule_id": "r039",
+  "schedule_c_line": "Line 13 / Line 22 / Part V",
+  "source_bytes": 344585,
+  "source_sha256": "ef53e10e57d737095418467d4c42ee340ce3c1782757cacf02f70c009b9ba738",
+  "source_url": "https://www.irs.gov/instructions/i1040sc",
+  "tax_year": 2026,
+  "test_vectors": [
+    {
+      "deductible_amount": 2400,
+      "description": "A $3,200 camera placed in service in 2026 has 120 business hours out of 160 total, or 75%. Section 179 is elected for the business share and business income is high enough to absorb it.",
+      "eligible": true,
+      "expense_amount": 3200,
+      "formula": "business_use_percent",
+      "params": {
+        "business_use_pct": 75
+      }
+    },
+    {
+      "deductible_amount": 1800,
+      "description": "One $1,800 lighting kit on its own invoice, used only for client shoots. The safe harbor is elected, the books expense it and there is no applicable financial statement. Reported in Part V.",
+      "eligible": true,
+      "expense_amount": 1800,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 140,
+      "description": "Backdrop paper and food props bought for a paid shoot and fully used up during the year. Reported on line 22.",
+      "eligible": true,
+      "expense_amount": 140,
+      "formula": "full",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "Section 179 amount for a $2,900 camera with 80 business hours out of 160 total. Exactly 50% fails the more-than-50% test. Straight-line depreciation on the business half is figured separately.",
+      "eligible": false,
+      "expense_amount": 2900,
+      "formula": "ineligible",
+      "params": {}
+    },
+    {
+      "deductible_amount": 0,
+      "description": "A $450 lamp bought for the family living room that appears in the background of some videos. This is a personal cost.",
+      "eligible": false,
+      "expense_amount": 450,
+      "formula": "ineligible",
+      "params": {}
+    }
+  ],
+  "title": "Creator Camera Gear, Lighting and Studio Prop Allocation",
+  "treatment_flag": "mixed_use_allocation"
+}
